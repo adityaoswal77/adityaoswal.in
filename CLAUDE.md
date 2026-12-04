@@ -73,7 +73,12 @@ Per-project tints in `lib/data.ts` (`pastel`) are now four greens; `accent` stil
 ### Work page tiles (`app/work/page.tsx`, Dec 2026)
 
 - `/work` uses `components/WorkTile.tsx`, not `WorkCard`: an equal two-column grid (`gap-y-16 md:gap-y-24`), each tile a flat `aspect-[16/10]` panel (light: `pastel` mixed 60% with white; dark: `accent` 12% into `#0A0A0A`, via `--tile`/`--tile-dark` inline vars) with the mockup `object-contain`ed and padded inside it, and title, description and categories as plain text below the panel. No gradient drift, no blur tease; hover is a 1.03 scale on the media and an arrow next to the title. `span` in `lib/data.ts` is ignored there. Heading is a normal-weight two-line `text-4xl md:text-6xl`. Modeled on a minimal reference portfolio the user liked.
-- The homepage BentoGrid still uses `WorkCard` (below).
+- `WorkTile` shows the whole image (`object-contain`), so a pre-cropped mockup shows its crop. That is why AI Tax Workspace uses the full `home.webp` and Rental Academy the desktop `desktop-hero.webp` (not the old `card-mockup.png` crops, which are now unused). Use full, uncropped screenshots for `mockup`.
+- The homepage BentoGrid still uses `WorkCard` (below) and shows only the first two `PROJECTS` (`PROJECTS.slice(0, 2)`, currently Interesting Places + Guest User EKG, which fill one row of the 3-column grid via their spans), followed by a centered "View all work" button to `/work`. Reorder `PROJECTS` to change which two appear. A full-width, one-tile-per-row homepage layout was tried and rejected; the user prefers the old cards.
+
+### Page layout
+
+- `<body>` is `min-h-screen flex flex-col` and `<main>` is `flex-1` (`app/layout.tsx`), so the footer always reaches the bottom of the window. Without it, short pages (e.g. `/writing`) or a zoomed-out browser left a bare black band below the footer.
 
 ### Work cards (`components/WorkCard.tsx`, homepage)
 
