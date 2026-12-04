@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS } from "@/lib/data";
-import { WorkCard } from "@/components/WorkCard";
+import { WorkTile } from "@/components/WorkTile";
 import { HeroPanel, HeroCardsDark } from "@/components/LineGraphics";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -156,22 +156,19 @@ const BentoGrid = () => {
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray(".project-card");
-      gsap.fromTo(
-        cards,
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 80%",
-          },
-        }
-      );
+      gsap.utils.toArray<HTMLElement>(".project-card").forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 85%" },
+          }
+        );
+      });
 
       if (headingRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const words = headingRef.current.querySelectorAll<HTMLElement>(".word-reveal");
@@ -219,13 +216,13 @@ const BentoGrid = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="flex flex-col gap-20 md:gap-32">
           {PROJECTS.map((project) => (
-            <WorkCard
+            <WorkTile
               key={project.id}
               project={project}
-              className={`project-card ${project.span}`}
-              heightClassName="h-[380px] md:h-[500px]"
+              className="project-card"
+              aspectClassName="aspect-[4/3] md:aspect-[2/1]"
             />
           ))}
         </div>
