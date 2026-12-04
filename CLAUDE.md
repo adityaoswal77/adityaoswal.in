@@ -80,6 +80,10 @@ Per-project tints in `lib/data.ts` (`pastel`) are now four greens; `accent` stil
 
 - `<body>` is `min-h-screen flex flex-col` and `<main>` is `flex-1` (`app/layout.tsx`), so the footer always reaches the bottom of the window. Without it, short pages (e.g. `/writing`) or a zoomed-out browser left a bare black band below the footer.
 
+### Playground gallery (`app/playground/page.tsx`)
+
+- 6-column grid of equal-height rows (`md:auto-rows-[clamp(280px,34vw,500px)]`, `object-cover`). Each item has `cols` (2, 3 or 4) and `orientation`; the `cols` in each row must add up to 6 (wide + tall = 4 + 2, three tall = 2 + 2 + 2, two wide = 3 + 3), and `GALLERY_ITEMS` is kept in row order. The old mixed `span`/`tall` masonry with `grid-auto-flow: dense` left white holes. On phones it is one column with `aspect-[4/3]` (landscape) or `aspect-[4/5]` (portrait). When adding photos, add a full row, or rebalance rows so each still sums to 6.
+
 ### Work cards (`components/WorkCard.tsx`, homepage)
 
 - **Light background** = a soft per-project wash — `linear-gradient(120deg, color-mix(pastel 55%, #FFFFFF), color-mix(pastel 22%, #FFFFFF), color-mix(pastel 55%, #FFFFFF))` on an oversized child (`h-[220%] w-[220%]`) that drifts via `animate-[gradient-drift_14s…]` (9s on hover) and scales only `1.008` on hover (`motion-reduce` disables both). `pastel` per project in `lib/data.ts` is now one of four greens; `pastelHover` is no longer used by the card. The gradient layer keeps its own `rounded-[1.5rem] dark:rounded-[1rem]` so the hover scale self-clips (see the Tailwind gotcha). Borders are forest inset rings `#18280E14` at rest and `#18280E33` on hover (inline `boxShadow`, hex8 alpha — NOT Tailwind `/opacity` on vars). Dark is the surface plus a faint accent gradient (`${accent}26/0a/26`) and `${accent}1f` → `${accent}4d` rings. Ink text; plain-text category labels with dot separators (no mono pills). The tone was deliberately lowered after the first vibrant version read as childlike.

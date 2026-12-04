@@ -7,20 +7,27 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 // --- Gallery Data ---
-// To add/remove items: edit this array.
-// 'span' can be 1, 2, or 3 for column width in the masonry grid.
-// 'tall' makes a card taller.
+// The gallery is a 6-column grid of equal-height rows. Each row's `cols` must add up to 6
+// so every row fills the width with no holes: wide + tall (4 + 2), three tall (2 + 2 + 2)
+// or two wide (3 + 3). Keep items in row order. `orientation` sets the phone aspect ratio.
 
-const GALLERY_ITEMS = [
-  // Network School
+const GALLERY_ITEMS: {
+  id: number;
+  src: string;
+  alt: string;
+  label: string;
+  tag: string;
+  orientation: "landscape" | "portrait";
+  cols: 2 | 3 | 4;
+}[] = [
   {
     id: 9,
     src: "/assets/network-school/IMG_8335.jpg",
     alt: "Network School sign through bushes",
     label: "Network School",
     tag: "Photography",
-    tall: false,
-    span: 2,
+    orientation: "landscape",
+    cols: 4,
   },
   {
     id: 10,
@@ -28,17 +35,8 @@ const GALLERY_ITEMS = [
     alt: "Grand venue lobby with chandelier",
     label: "Late night at Cafe",
     tag: "Photography",
-    tall: true,
-    span: 1,
-  },
-  {
-    id: 11,
-    src: "/assets/network-school/IMG_9120.jpg",
-    alt: "Laptop open in a moody lounge with light-up trees",
-    label: "Work @ Network School",
-    tag: "Photography",
-    tall: false,
-    span: 2,
+    orientation: "portrait",
+    cols: 2,
   },
   {
     id: 12,
@@ -46,8 +44,17 @@ const GALLERY_ITEMS = [
     alt: "Welcome to the World of Design glass door",
     label: "Red Dot Design Museum Singapore",
     tag: "Photography",
-    tall: true,
-    span: 1,
+    orientation: "portrait",
+    cols: 2,
+  },
+  {
+    id: 11,
+    src: "/assets/network-school/IMG_9120.jpg",
+    alt: "Laptop open in a moody lounge with light-up trees",
+    label: "Work @ Network School",
+    tag: "Photography",
+    orientation: "landscape",
+    cols: 4,
   },
   {
     id: 13,
@@ -55,8 +62,8 @@ const GALLERY_ITEMS = [
     alt: "Gardens by the Bay supertrees lit up at night",
     label: "Gardens by the Bay",
     tag: "Photography",
-    tall: false,
-    span: 2,
+    orientation: "landscape",
+    cols: 4,
   },
   {
     id: 14,
@@ -64,17 +71,8 @@ const GALLERY_ITEMS = [
     alt: "Grain bowl with chickpeas and avocado",
     label: "Lunch @ Network School",
     tag: "Photography",
-    tall: true,
-    span: 1,
-  },
-  {
-    id: 15,
-    src: "/assets/network-school/IMG_9724.jpg",
-    alt: "Singapore CBD skyline reflected in the water at night",
-    label: "Singapore Skyline",
-    tag: "Photography",
-    tall: false,
-    span: 3,
+    orientation: "portrait",
+    cols: 2,
   },
   {
     id: 16,
@@ -82,8 +80,8 @@ const GALLERY_ITEMS = [
     alt: "Latte art with bold illustration mural in background",
     label: "Coffee @Apartment Singapore",
     tag: "Photography",
-    tall: true,
-    span: 1,
+    orientation: "portrait",
+    cols: 2,
   },
   {
     id: 17,
@@ -91,17 +89,8 @@ const GALLERY_ITEMS = [
     alt: "Latte in a grey ceramic mug",
     label: "Coffee @Kurasu Singapore",
     tag: "Photography",
-    tall: true,
-    span: 1,
-  },
-  {
-    id: 18,
-    src: "/assets/network-school/IMG_9987.jpeg",
-    alt: "Forest City Marina Hotel with sea view and lush greenery",
-    label: "Network School stay",
-    tag: "Photography",
-    tall: false,
-    span: 2,
+    orientation: "portrait",
+    cols: 2,
   },
   {
     id: 19,
@@ -109,8 +98,26 @@ const GALLERY_ITEMS = [
     alt: "Hot chocolate with Malaysia Semai menu card",
     label: "Apartment Coffee",
     tag: "Photography",
-    tall: true,
-    span: 1,
+    orientation: "portrait",
+    cols: 2,
+  },
+  {
+    id: 15,
+    src: "/assets/network-school/IMG_9724.jpg",
+    alt: "Singapore CBD skyline reflected in the water at night",
+    label: "Singapore Skyline",
+    tag: "Photography",
+    orientation: "landscape",
+    cols: 3,
+  },
+  {
+    id: 18,
+    src: "/assets/network-school/IMG_9987.jpeg",
+    alt: "Forest City Marina Hotel with sea view and lush greenery",
+    label: "Network School stay",
+    tag: "Photography",
+    orientation: "landscape",
+    cols: 3,
   },
 ];
 
@@ -228,14 +235,8 @@ function GalleryCard({
   item: (typeof GALLERY_ITEMS)[0];
   onClick: () => void;
 }) {
-  const spanClass =
-    item.span === 2
-      ? "md:col-span-2"
-      : item.span === 3
-        ? "md:col-span-3"
-        : "col-span-1";
-
-  const heightClass = item.tall ? "md:row-span-2" : "row-span-1";
+  const colClass = { 2: "md:col-span-2", 3: "md:col-span-3", 4: "md:col-span-4" }[item.cols];
+  const aspectClass = item.orientation === "portrait" ? "aspect-[4/5]" : "aspect-[4/3]";
 
   return (
     <motion.div
@@ -244,16 +245,16 @@ function GalleryCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className={`${spanClass} ${heightClass} group cursor-pointer relative overflow-hidden rounded-lg bg-[var(--card)]`}
+      className={`${colClass} ${aspectClass} md:aspect-auto group cursor-pointer relative overflow-hidden rounded-lg bg-[var(--card)]`}
       onClick={onClick}
     >
-      <div className="relative w-full h-full min-h-[240px]">
+      <div className="relative w-full h-full">
         <Image
           src={item.src}
           alt={item.alt}
           fill
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 768px) 100vw, 66vw"
         />
 
         {/* Hover overlay */}
@@ -369,7 +370,7 @@ export default function PlaygroundPage() {
         </div>
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-3 auto-rows-[280px] gap-3 md:[grid-auto-flow:dense]"
+          className="grid grid-cols-1 md:grid-cols-6 md:auto-rows-[clamp(280px,34vw,500px)] gap-3"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((item, i) => (
