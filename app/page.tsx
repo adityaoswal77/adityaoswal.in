@@ -220,7 +220,7 @@ const BentoGrid = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PROJECTS.map((project) => (
+          {PROJECTS.slice(0, 2).map((project) => (
             <WorkCard
               key={project.id}
               project={project}
@@ -228,6 +228,16 @@ const BentoGrid = () => {
               heightClassName="h-[380px] md:h-[500px]"
             />
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/work"
+            className="group flex items-center gap-2 bg-[#090F05]/[0.04] dark:bg-white/5 border border-[#18280E]/10 dark:border-[var(--border)] text-[var(--foreground)] font-mono font-medium text-[15px] tracking-tight rounded-lg px-6 py-3 dark:font-sans dark:font-bold dark:uppercase dark:text-[14px] dark:tracking-wider dark:rounded-2xl hover:bg-[#090F05]/[0.08] dark:hover:bg-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#090F05] focus-visible:ring-offset-2 dark:focus-visible:ring-white"
+          >
+            View all work
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform motion-reduce:transition-none" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
