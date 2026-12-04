@@ -91,14 +91,15 @@ function PixelChar({ facingRight, isWalking }: { facingRight: boolean; isWalking
   );
 }
 
-// Chat FAB — fixed bottom-right on every breakpoint; the desktop character docks on top of it
-function ChatFab({ onClick, open }: { onClick: () => void; open: boolean }) {
+// Chat FAB — fixed bottom-right. On desktop it only shows while the character is paused (drawn inside
+// the circle) or the chat is open (as the close button); a wandering character is the chat trigger itself.
+function ChatFab({ onClick, open, desktopHidden }: { onClick: () => void; open: boolean; desktopHidden: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={open ? "Close chat" : "Chat with Adi.Os"}
-      className={`${open ? "max-md:hidden " : ""}fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[var(--foreground)] text-[var(--background)] shadow-lg flex items-center justify-center hover:scale-110 transition-transform duration-150`}
+      className={`${open ? "max-md:hidden " : ""}${desktopHidden ? "md:hidden " : ""}fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[var(--foreground)] text-[var(--background)] shadow-lg flex items-center justify-center hover:scale-110 transition-transform duration-150`}
     >
       {open ? (
         <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
@@ -313,7 +314,7 @@ export function WanderingCharacter() {
       // DOM mouseenter/leave (which correctly cover descendants like the pause bubble)
       // take over. Recomputing here too would fire a false "leave" the instant the
       // cursor crosses outside the sprite's tiny box onto the bubble above it.
-      if (charRef.current && stateRef.current !== "chatting" && stateRef.current !== "hovering") {
+      if (charRef.current && !pinnedRef.current && stateRef.current !== "chatting" && stateRef.current !== "hovering") {
         updateHoverState(
           isPointerOverChar(pointerRef.current.x, pointerRef.current.y, posRef.current.x, posRef.current.y)
         );
@@ -402,11 +403,10 @@ export function WanderingCharacter() {
         </AnimatePresence>
       </button>
 
-      {/* Chat FAB — always mounted; desktop character docks on top of it when pinned */}
-      <ChatFab onClick={chatOpen ? closeChat : openChat} open={chatOpen} />
+      <ChatFab onClick={chatOpen ? closeChat : openChat} open={chatOpen} desktopHidden={!pinned && !chatOpen} />
 
-      {/* Desktop wandering character — painted after the FAB so it visibly sits in/on it when docked */}
-      <div aria-hidden="true" className="hidden md:block fixed inset-0 pointer-events-none z-40">
+      {/* Desktop wandering character — hidden while paused, when the FAB shows it inside the circle instead */}
+      <div aria-hidden="true" className={`${pinned ? "hidden" : "hidden md:block"} fixed inset-0 pointer-events-none z-40`}>
         <div
           ref={charRef}
           className="absolute left-0 top-0 pointer-events-auto"
