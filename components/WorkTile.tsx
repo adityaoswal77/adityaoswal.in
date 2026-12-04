@@ -6,15 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
 import { MockupVideo, SkeletonScreen } from "@/components/WorkCard";
 
-export function WorkTile({
-  project,
-  className = "",
-  aspectClassName = "aspect-[16/10]",
-}: {
-  project: typeof PROJECTS[number];
-  className?: string;
-  aspectClassName?: string;
-}) {
+export function WorkTile({ project }: { project: typeof PROJECTS[number] }) {
   const categories = Array.isArray(project.category) ? project.category : [project.category];
   const isVideo = /\.(mov|mp4|webm)$/i.test(project.mockup);
   const isPhone = "mockupFit" in project && project.mockupFit === "phone";
@@ -24,10 +16,10 @@ export function WorkTile({
     <Link
       href={project.href || "#"}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group block focus-visible:outline-none ${className}`}
+      className="group block focus-visible:outline-none"
     >
       <div
-        className={`relative ${aspectClassName} overflow-hidden rounded-[1.5rem] dark:rounded-[1rem] bg-[var(--tile)] dark:bg-[var(--tile-dark)] group-focus-visible:ring-2 group-focus-visible:ring-[#090F05] group-focus-visible:ring-offset-2 dark:group-focus-visible:ring-white`}
+        className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] dark:rounded-[1rem] bg-[var(--tile)] dark:bg-[var(--tile-dark)] group-focus-visible:ring-2 group-focus-visible:ring-[#090F05] group-focus-visible:ring-offset-2 dark:group-focus-visible:ring-white"
         style={{
           ["--tile" as string]: `color-mix(in srgb, ${project.pastel} 60%, #FFFFFF)`,
           ["--tile-dark" as string]: `color-mix(in srgb, ${project.accent} 12%, #0A0A0A)`,
@@ -43,7 +35,7 @@ export function WorkTile({
               src={project.mockup}
               alt={`${project.title} interface preview`}
               fill
-              sizes="(max-width: 768px) 90vw, 1000px"
+              sizes="(max-width: 768px) 90vw, 600px"
               className="object-contain drop-shadow-[0_16px_32px_rgba(9,15,5,0.14)] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.6)]"
             />
           ) : (
