@@ -95,6 +95,23 @@ export const PROJECTS = [
         mockupRadius: "rounded-t-[0.5rem]",
         mockupBg: false,
     },
+    {
+        id: 10,
+        title: "Rajbhi Jewellers",
+        category: ["Web Design", "Client Work"],
+        span: "md:col-span-2",
+        description: "Designed and built the website for a family jeweller in Pune, with the graphics and images on it.",
+        color: "from-rose-700",
+        accent: "#9F1D3A",
+        pastel: "#DDE8D2",
+        pastelHover: "#B9CFA4",
+        href: "https://rajbhijewellers.com",
+        external: true,
+        image: "/assets/rajbhi-jewellers/card-mockup.webp",
+        mockup: "/assets/rajbhi-jewellers/card-mockup.webp",
+        mockupRadius: "rounded-t-[0.5rem]",
+        mockupBg: false,
+    },
 ];
 
 export type SideProject = {

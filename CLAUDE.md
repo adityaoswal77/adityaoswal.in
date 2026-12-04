@@ -80,6 +80,10 @@ Per-project tints in `lib/data.ts` (`pastel`) are now four greens; `accent` stil
 
 - `<body>` is `min-h-screen flex flex-col` and `<main>` is `flex-1` (`app/layout.tsx`), so the footer always reaches the bottom of the window. Without it, short pages (e.g. `/writing`) or a zoomed-out browser left a bare black band below the footer.
 
+### Client projects
+
+- **Rajbhi Jewellers** (Dec 2026, `PROJECTS` id 10): client work, a family jeweller's site at `https://rajbhijewellers.com`. The user did the design, development, and the graphics and images on the site, and helped set it up. The card links out to the live site (`external: true`, opens in a new tab); there is no case-study page, share image or sitemap entry. Card image `public/assets/rajbhi-jewellers/card-mockup.webp` is a 1440px screenshot of the site's hero (taken through Firecrawl, since this sandbox's network blocks the site). Categories `["Web Design", "Client Work"]`, which adds a "Client Work" filter on /work. Don't add stats or claims from the client's site copy to this portfolio without the user's confirmation.
+
 ### Playground gallery (`app/playground/page.tsx`)
 
 - 6-column grid of equal-height rows (`md:auto-rows-[clamp(280px,34vw,500px)]`, `object-cover`). Each item has `cols` (2, 3 or 4) and `orientation`; the `cols` in each row must add up to 6 (wide + tall = 4 + 2, three tall = 2 + 2 + 2, two wide = 3 + 3), and `GALLERY_ITEMS` is kept in row order. The old mixed `span`/`tall` masonry with `grid-auto-flow: dense` left white holes. On phones it is one column with `aspect-[4/3]` (landscape) or `aspect-[4/5]` (portrait). When adding photos, add a full row, or rebalance rows so each still sums to 6.
