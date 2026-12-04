@@ -219,6 +219,16 @@ const Hero = () => {
             A website for a family jewellery store in Saswad, near Pune. I designed and built it, made the graphics and images on it, and helped the store get it set up.
           </p>
 
+          <a
+            href={LIVE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#18280E] text-[#B2EB76] font-mono font-medium text-[15px] tracking-tight rounded-lg px-6 py-3 hover:bg-[#090F05] dark:bg-[var(--foreground)] dark:text-[var(--background)] dark:font-sans dark:font-bold dark:uppercase dark:text-[14px] dark:tracking-wider dark:rounded-2xl dark:hover:opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18280E] focus-visible:ring-offset-2 dark:focus-visible:ring-white"
+          >
+            Visit rajbhijewellers.com
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pt-16 border-t border-[var(--border)]">
             <div>
               <dt className="text-[14px] uppercase tracking-[0.2em] font-bold text-[var(--muted)] mb-3">Client</dt>
@@ -234,7 +244,17 @@ const Hero = () => {
             </div>
             <div>
               <dt className="text-[14px] uppercase tracking-[0.2em] font-bold text-[var(--muted)] mb-3">Status</dt>
-              <dd className="text-xl font-bold text-[var(--foreground)]">Live</dd>
+              <dd className="text-xl font-bold text-[var(--foreground)]">
+                <a
+                  href={LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)] transition-colors"
+                >
+                  Live
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </dd>
             </div>
           </dl>
         </div>
