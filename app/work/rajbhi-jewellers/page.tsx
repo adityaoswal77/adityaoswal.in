@@ -23,7 +23,7 @@ const SHOTS = {
     src: `${ASSET_DIR}/collections.webp`,
     width: 1440,
     height: 1641,
-    alt: "Our Collections section: four image cards for gold jewellery, silver jewellery, bridal sets and gold and gemstone rings, each with a short description.",
+    alt: "Our Collections section: four image cards for gold jewellery, chains and pendants, bridal sets and gold and gemstone rings, each with a short description.",
   },
   madeToOrder: {
     src: `${ASSET_DIR}/made-to-order.webp`,
@@ -41,7 +41,7 @@ const SHOTS = {
     src: `${ASSET_DIR}/visit.webp`,
     width: 1440,
     height: 1706,
-    alt: "Visit Us section: a photo of a gold pendant beside the address, opening hours, phone and WhatsApp details, with a maroon map banner below.",
+    alt: "Visit Us section: a photo of gold bangles beside the address, opening hours, phone and WhatsApp details, with a maroon map banner below.",
   },
   mobileHero: {
     src: `${ASSET_DIR}/mobile-hero.webp`,
@@ -315,7 +315,7 @@ const WebsiteSection = () => (
       <List
         items={[
           { label: "Hero", desc: "The store name, a large jewellery photo and two buttons: visit the store or message on WhatsApp." },
-          { label: "Collections", desc: "Four cards for gold, silver, bridal sets and rings." },
+          { label: "Collections", desc: "Four cards for gold jewellery, chains and pendants, bridal sets and rings." },
           { label: "Made to order", desc: "How custom pieces work, with a button to ask about one on WhatsApp." },
           { label: "Instagram", desc: "A grid of recent pieces that links to the store's Instagram." },
           { label: "Visit us", desc: "Address, opening hours, phone and WhatsApp, with a link to the map." },
