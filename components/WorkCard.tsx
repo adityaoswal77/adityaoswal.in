@@ -47,7 +47,7 @@ export function SkeletonScreen({ accent, tint }: { accent: string; tint: string 
 
 // `autoPlay` fetches and decodes the whole file during the landing-page load even though the card
 // sits below the fold, and keeps decoding once scrolled past. Fetch and run it only while on screen.
-function MockupVideo({ src, className }: { src: string; className: string }) {
+export function MockupVideo({ src, className }: { src: string; className: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
