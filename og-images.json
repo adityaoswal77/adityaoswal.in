@@ -296,6 +296,23 @@
       "savedHash": "a84f00ec"
     },
     {
+      "id": "work-rajbhi-jewellers",
+      "path": "/work/rajbhi-jewellers",
+      "title": "Rajbhi Jewellers Website",
+      "group": "Work",
+      "theme": "light",
+      "layout": "type-and-image",
+      "image": {
+        "src": "og/sources/work-rajbhi-jewellers.png",
+        "focus": {
+          "x": 0.72,
+          "y": 0.5
+        }
+      },
+      "version": "21c77c94ec9f",
+      "savedHash": "af55e286"
+    },
+    {
       "id": "writing-428-places-almost-no-visitors",
       "path": "/writing/428-places-almost-no-visitors",
       "title": "428 places, almost no visitors",
