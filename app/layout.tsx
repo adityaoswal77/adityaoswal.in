@@ -113,7 +113,7 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased">
+      <body className="antialiased min-h-screen flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -131,7 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to main content
           </a>
           <HideOnInstead><Navbar /></HideOnInstead>
-          <main id="main-content">
+          <main id="main-content" className="flex-1">
             {children}
           </main>
           <HideOnInstead><Footer /></HideOnInstead>
