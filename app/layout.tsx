@@ -83,10 +83,6 @@ const jsonLd = {
   url: "https://adityaoswal.in",
   image: "https://adityaoswal.in/assets/aditya.jpg",
   jobTitle: ["UX Designer", "Product Designer", "Design Engineer"],
-  worksFor: {
-    "@type": "Organization",
-    name: "Alivecor",
-  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bangalore",
@@ -95,7 +91,7 @@ const jsonLd = {
   sameAs: [
     "https://www.linkedin.com/in/oswaladitya/",
     "https://twitter.com/oswaluxd",
-    "https://github.com/adityaoswal",
+    "https://github.com/adityaoswal77",
   ],
   knowsAbout: [
     "UX Design",

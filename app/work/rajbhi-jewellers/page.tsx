@@ -3,7 +3,7 @@
 import React, { useRef, useLayoutEffect } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { ZoomableImage } from "@/components/ZoomableImage";
+import { Section, Lead, List, Shot, Cover, FULL_WIDTH_SIZES, type ListItem } from "@/components/CaseStudy";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -50,110 +50,6 @@ const SHOTS = {
     alt: "The website hero on a phone: necklace photo behind the store name, the English and Marathi switch, and full-width Visit Store and WhatsApp buttons.",
   },
 };
-
-type ListItem = { label: string; desc: string };
-
-const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-// --- Shared building blocks ---
-
-const Section = ({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const id = `section-${slugify(title)}`;
-
-  useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      const elementsToAnimate = [titleRef.current, contentRef.current].filter(Boolean);
-      if (elementsToAnimate.length > 0) {
-        gsap.fromTo(
-          elementsToAnimate,
-          { y: 50, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out",
-            scrollTrigger: { trigger: sectionRef.current, start: "top 80%", toggleActions: "play none none reverse" },
-          }
-        );
-      }
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section
-      ref={sectionRef}
-      aria-labelledby={id}
-      className={`px-6 py-16 md:py-32 bg-[var(--background)] border-t border-[var(--border)] transition-colors duration-300 ${className}`}
-    >
-      <div className="max-w-6xl mx-auto">
-        <h2
-          id={id}
-          ref={titleRef}
-          className="text-5xl md:text-7xl font-black uppercase tracking-[0.01em] text-[var(--foreground)] mb-12 md:mb-20 leading-[0.9]"
-        >
-          {title}
-        </h2>
-        <div ref={contentRef}>{children}</div>
-      </div>
-    </section>
-  );
-};
-
-const Lead = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-xl md:text-2xl text-[var(--foreground)] opacity-80 leading-relaxed font-medium max-w-4xl">
-    {children}
-  </p>
-);
-
-const List = ({ items }: { items: ListItem[] }) => (
-  <ul className="list-disc pl-5 divide-y divide-[var(--border)] marker:text-[var(--muted)] max-w-4xl">
-    {items.map((item) => (
-      <li key={item.label} className="py-4 first:pt-0 last:pb-0 text-lg leading-relaxed text-[var(--muted)] font-medium">
-        <span className="font-bold text-[var(--foreground)]">{item.label}.</span> {item.desc}
-      </li>
-    ))}
-  </ul>
-);
-
-const Shot = ({
-  shot,
-  sizes,
-  label,
-  caption,
-  className = "",
-  frameClassName = "rounded-2xl",
-}: {
-  shot: { src: string; width: number; height: number; alt: string };
-  sizes: string;
-  label: string;
-  caption: string;
-  className?: string;
-  frameClassName?: string;
-}) => (
-  <figure className={`space-y-4 ${className}`}>
-    <div
-      className={`overflow-hidden border border-[#090F05]/10 bg-white shadow-sm dark:border-white/15 dark:bg-zinc-900 dark:shadow-none ${frameClassName}`}
-    >
-      <ZoomableImage
-        src={shot.src}
-        alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
-        sizes={sizes}
-        loading="lazy"
-        className="h-auto w-full"
-        wrapperClassName="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#18280E] dark:focus-visible:ring-white"
-      />
-    </div>
-    <figcaption className="text-base leading-relaxed text-[var(--muted)] font-medium">
-      <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-[var(--foreground)]">{label}.</span> {caption}
-    </figcaption>
-  </figure>
-);
-
-const FULL_WIDTH_SIZES = "(min-width: 1200px) 1152px, calc(100vw - 48px)";
 
 const Hero = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -372,6 +268,12 @@ export default function RajbhiJewellers() {
     <div className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--foreground)] selection:text-[var(--background)] min-h-screen transition-colors duration-300">
       <div className="w-full relative">
         <Hero />
+        <Cover
+          href="/work/rajbhi-jewellers"
+          image={SHOTS.hero}
+          phone={SHOTS.mobileHero}
+          caption="The live site on desktop and phone."
+        />
         <ContextSection />
         <RoleSection />
         <WebsiteSection />

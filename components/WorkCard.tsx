@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
+import { LazyVideo } from "@/components/LazyVideo";
 
 const SKELETON_CHIPS = ["w-16", "w-24", "w-12", "w-20", "w-14", "w-24"];
 
@@ -43,32 +43,6 @@ export function SkeletonScreen({ accent, tint }: { accent: string; tint: string 
       <div className="mt-auto mb-0 h-11 w-full rounded-xl" style={{ backgroundColor: accent }} />
     </div>
   );
-}
-
-// `autoPlay` fetches and decodes the whole file during the landing-page load even though the card
-// sits below the fold, and keeps decoding once scrolled past. Fetch and run it only while on screen.
-export function MockupVideo({ src, className }: { src: string; className: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.preload = "metadata";
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.play().catch(() => {});
-        else el.pause();
-      },
-      { rootMargin: "200px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return <video ref={ref} src={src} className={className} preload="none" loop muted playsInline />;
 }
 
 export function WorkCard({
@@ -152,7 +126,7 @@ export function WorkCard({
         >
           <div className="absolute inset-0 blur-[2px] group-hover:blur-0 [@media(hover:none)]:blur-0 transition-[filter] duration-700 ease-out motion-reduce:transition-none">
             {project.mockup && isVideoMockup ? (
-              <MockupVideo
+              <LazyVideo
                 src={project.mockup}
                 className={`h-full w-full ${isPhoneMockup ? "object-cover object-top" : "object-contain object-right-top"}`}
               />

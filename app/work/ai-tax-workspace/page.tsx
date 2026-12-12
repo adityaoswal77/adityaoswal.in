@@ -4,6 +4,7 @@ import React, { useRef, useLayoutEffect } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { Section, Lead, List, Cover } from "@/components/CaseStudy";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -118,68 +119,6 @@ const Hero = () => {
     </section>
   );
 };
-
-const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-const Section = ({ title, children, className = "" }: { title?: string; children: React.ReactNode; className?: string }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      const elementsToAnimate = [contentRef.current].filter(Boolean);
-      if (titleRef.current) elementsToAnimate.unshift(titleRef.current);
-      if (elementsToAnimate.length > 0) {
-        gsap.fromTo(
-          elementsToAnimate,
-          { y: 50, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out",
-            scrollTrigger: { trigger: sectionRef.current, start: "top 80%", toggleActions: "play none none reverse" },
-          }
-        );
-      }
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section
-      ref={sectionRef}
-      aria-labelledby={title ? `section-${slugify(title)}` : undefined}
-      className={`px-6 py-16 md:py-32 bg-[var(--background)] border-t border-[var(--border)] transition-colors duration-300 ${className}`}
-    >
-      <div className="max-w-6xl mx-auto">
-        {title && (
-          <h2
-            id={`section-${slugify(title)}`}
-            ref={titleRef}
-            className="text-5xl md:text-7xl font-black uppercase tracking-[0.01em] text-[var(--foreground)] mb-20 leading-[0.9]"
-          >
-            {title}
-          </h2>
-        )}
-        <div ref={contentRef}>{children}</div>
-      </div>
-    </section>
-  );
-};
-
-const Lead = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-xl md:text-2xl text-[var(--foreground)] opacity-80 leading-relaxed font-medium">{children}</p>
-);
-
-const List = ({ items }: { items: Item[] }) => (
-  <ul className="list-disc pl-5 space-y-4 marker:text-[var(--muted)]">
-    {items.map((item) => (
-      <li key={item.label} className="text-lg leading-relaxed text-[var(--muted)] font-medium">
-        <span className="font-bold text-[var(--foreground)]">{item.label}.</span> {item.desc}
-      </li>
-    ))}
-  </ul>
-);
 
 const Shot = ({
   file,
@@ -778,6 +717,17 @@ export default function AiTaxWorkspace() {
     <div className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--foreground)] selection:text-[var(--background)] min-h-screen transition-colors duration-300">
       <div className="w-full relative">
         <Hero />
+        <Cover
+          href="/work/ai-tax-workspace"
+          image={{
+            src: `${ASSET_DIR}/home.webp`,
+            width: 2880,
+            height: 1800,
+            alt: "The final home screen of a chat-first workspace for tax professionals: a client sidebar, a large message box with workflow shortcuts, a list of items that need the user, and running workflows on the right.",
+          }}
+          caption="The final direction, Ask first: the home screen a pro sees when they open the workspace."
+          links={[{ label: "Open the clickable prototype", href: "/work/ai-tax-workspace/prototype" }]}
+        />
         <ContextSection />
         <ProblemSection />
         <HeuristicSection />

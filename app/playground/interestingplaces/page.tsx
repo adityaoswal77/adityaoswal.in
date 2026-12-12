@@ -4,6 +4,7 @@ import React, { useRef, useLayoutEffect } from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { LazyVideo } from '@/components/LazyVideo';
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -215,13 +216,10 @@ export default function InterestingPlaces() {
             <a href='https://interestingplaces.in' target="_blank" className="block mt-24">
               <figure className="group/demo relative w-full overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-zinc-900/50 hover:border-[var(--primary)]/30 transition-all duration-500 shadow-2xl">
                 <div className="relative aspect-video w-full">
-                  <video
-                    src="/assets/interestingplaces-video.mov"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover/demo:scale-[1.02]"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
+                  <LazyVideo
+                    src="/assets/interestingplaces-video.mp4"
+                    poster="/assets/interestingplaces-video-poster.webp"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover/demo:scale-[1.02] motion-reduce:transition-none"
                   />
 
                   {/* Themed Glow Overlay */}

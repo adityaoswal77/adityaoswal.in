@@ -4,7 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
-import { MockupVideo, SkeletonScreen } from "@/components/WorkCard";
+import { SkeletonScreen } from "@/components/WorkCard";
+import { LazyVideo } from "@/components/LazyVideo";
 
 export function WorkTile({ project }: { project: typeof PROJECTS[number] }) {
   const categories = Array.isArray(project.category) ? project.category : [project.category];
@@ -29,7 +30,7 @@ export function WorkTile({ project }: { project: typeof PROJECTS[number] }) {
           className={`absolute ${isPhone ? "inset-x-[8%] inset-y-[7%]" : "inset-x-[8%] inset-y-[10%]"} transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
         >
           {project.mockup && isVideo ? (
-            <MockupVideo src={project.mockup} className="h-full w-full object-contain" />
+            <LazyVideo src={project.mockup} className="h-full w-full object-contain" />
           ) : project.mockup ? (
             <Image
               src={project.mockup}
