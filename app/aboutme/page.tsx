@@ -3,7 +3,7 @@
 import React, { useRef, useLayoutEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Gravity, { MatterBody } from "@/components/fancy/physics/gravity";
-import { ArrowLeft, ArrowUpRight, Palette, TestTube2, Cpu, PenTool, Wind, Code2, Zap, Triangle, Users } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Palette, TestTube2, Cpu, PenTool, Wind, Code2, Zap, Triangle, Users, Sparkles, Bot, Compass } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Collaborations from '@/components/Collaborations';
@@ -400,10 +400,13 @@ const InteractiveSkills = () => {
 };
 
 const Toolstack = () => {
-  const tools = [
+  const tools: { name: string; icon: typeof Palette; href?: string; note?: string }[] = [
     { name: "Figma", icon: Palette },
     { name: "Maze", icon: TestTube2 },
-    { name: "Claude", icon: Cpu },
+    { name: "Claude", icon: Cpu, href: "https://claude.ai/referral/Xh0X3XX7mA?s=duet&e=web_menu" },
+    { name: "Claude Duet", icon: Sparkles, href: "https://claude.ai/duet-invite/GGNNbGkNOA?e=ios_chat" },
+    { name: "Muse", icon: Bot, href: "https://muse.ai/join", note: "Code UGVR14" },
+    { name: "Instinct", icon: Compass, href: "https://app.instinct.com/invite?t=trustint" },
     { name: "Adobe Suite", icon: PenTool },
     { name: "Webflow", icon: Wind },
     { name: "VS Code", icon: Code2 },
@@ -412,20 +415,45 @@ const Toolstack = () => {
     { name: "UserInterviews", icon: Users },
   ];
 
+  const tileClass =
+    "group relative p-6 md:p-10 flex flex-col items-center justify-center gap-4 border-r border-b border-[var(--border)] hover:bg-[var(--card)] transition-colors duration-300";
+
   return (
     <Section title="Toolstack">
       <div className="grid grid-cols-2 md:grid-cols-4 border-t border-l border-[var(--border)]">
-        {tools.map((tool, i) => {
+        {tools.map((tool) => {
           const Icon = tool.icon;
-          return (
-            <div
-              key={i}
-              className="group p-6 md:p-10 flex flex-col items-center justify-center gap-4 border-r border-b border-[var(--border)] hover:bg-[var(--card)] transition-colors duration-300"
-            >
+          const content = (
+            <>
               <Icon className="w-6 h-6 text-[var(--muted)] group-hover:text-[var(--foreground)] transition-colors duration-300" />
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted)] group-hover:text-[var(--foreground)] transition-colors duration-300">
                 {tool.name}
               </p>
+              {tool.note && (
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">{tool.note}</p>
+              )}
+              {tool.href && (
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="absolute top-3 right-3 w-4 h-4 text-[var(--muted)] opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300"
+                />
+              )}
+            </>
+          );
+          return tool.href ? (
+            <a
+              key={tool.name}
+              href={tool.href}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              aria-label={`${tool.name} (opens in a new tab)`}
+              className={tileClass}
+            >
+              {content}
+            </a>
+          ) : (
+            <div key={tool.name} className={tileClass}>
+              {content}
             </div>
           );
         })}
