@@ -5,6 +5,7 @@ export type Bookmark = {
   url: string;
   category: BookmarkCategory;
   tags?: string[];
+  referral?: boolean;
 };
 
 export type BookmarkCategory =
@@ -13,7 +14,7 @@ export type BookmarkCategory =
   | "Tools"
   | "Reading"
   | "Inspiration"
-  | "AI";
+  | "AI Tools";
 
 export const BOOKMARK_CATEGORIES: BookmarkCategory[] = [
   "Design",
@@ -21,7 +22,7 @@ export const BOOKMARK_CATEGORIES: BookmarkCategory[] = [
   "Tools",
   "Reading",
   "Inspiration",
-  "AI",
+  "AI Tools",
 ];
 
 // --- Communities ---
@@ -319,13 +320,13 @@ export const BOOKMARKS: Bookmark[] = [
     tags: ["Landing Pages"],
   },
 
-  // AI
+  // AI Tools
   {
     id: "29",
     title: "Cursor",
     description: "The AI-first code editor built for engineering productivity.",
     url: "https://www.cursor.com/",
-    category: "AI",
+    category: "AI Tools",
     tags: ["Coding", "LLM"],
   },
   {
@@ -333,7 +334,7 @@ export const BOOKMARKS: Bookmark[] = [
     title: "v0 by Vercel",
     description: "Generate UI components from text prompts using AI — ship faster.",
     url: "https://v0.dev/",
-    category: "AI",
+    category: "AI Tools",
     tags: ["UI Generation", "Vercel"],
   },
   {
@@ -341,7 +342,7 @@ export const BOOKMARKS: Bookmark[] = [
     title: "Perplexity",
     description: "An AI-powered answer engine that provides accurate, trusted, and real-time answers.",
     url: "https://www.perplexity.ai/",
-    category: "AI",
+    category: "AI Tools",
     tags: ["Search", "Research"],
   },
   {
@@ -349,7 +350,7 @@ export const BOOKMARKS: Bookmark[] = [
     title: "Galileo AI",
     description: "Describe your UI in plain language and generate delightful designs instantly.",
     url: "https://www.usegalileo.ai/",
-    category: "AI",
+    category: "AI Tools",
     tags: ["Design Gen", "UI"],
   },
   {
@@ -357,31 +358,33 @@ export const BOOKMARKS: Bookmark[] = [
     title: "Luma AI",
     description: "Dream Machine — generate high-quality, realistic videos from text and images.",
     url: "https://lumalabs.ai/dream-machine",
-    category: "AI",
+    category: "AI Tools",
     tags: ["Video", "Generative"],
   },
   {
     id: "34",
     title: "Claude AI",
     description: "The most capable and safe AI assistant, developed by Anthropic.",
-    url: "https://claude.ai",
-    category: "AI",
+    url: "https://claude.ai/referral/Xh0X3XX7mA?s=duet&e=web_menu",
+    category: "AI Tools",
     tags: ["LLM", "Research"],
+    referral: true,
   },
   {
     id: "35",
     title: "Wisprflow",
     description: "The next generation of voice-to-text AI, making communication seamless.",
-    url: "https://wisprflow.ai",
-    category: "AI",
+    url: "https://wisprflow.ai/r?ADITYA4221",
+    category: "AI Tools",
     tags: ["Voice", "Productivity"],
+    referral: true,
   },
   {
     id: "36",
     title: "Flow",
     description: "Google's AI-first creative studio for cinematic video and narrative storytelling.",
     url: "https://flow.google.com",
-    category: "AI",
+    category: "AI Tools",
     tags: ["Video", "Creative"],
   },
   {
@@ -389,7 +392,7 @@ export const BOOKMARKS: Bookmark[] = [
     title: "Stitch",
     description: "Google's AI UI designer — generate high-fidelity interfaces and code from prompts.",
     url: "https://stitch.withgoogle.com",
-    category: "AI",
+    category: "AI Tools",
     tags: ["UI Gen", "Dev"],
   },
   {
@@ -397,7 +400,35 @@ export const BOOKMARKS: Bookmark[] = [
     title: "Lovable",
     description: "The ultimate AI full-stack engineer — build and deploy apps in seconds.",
     url: "https://lovable.dev/invite/S2ZM3VT",
-    category: "AI",
+    category: "AI Tools",
     tags: ["App Gen", "Fullstack"],
+    referral: true,
+  },
+  {
+    id: "39",
+    title: "Claude Duet",
+    description: "A proactive agent in research preview that acts as a personal chief of staff for daily tasks.",
+    url: "https://claude.ai/duet-invite/GGNNbGkNOA?e=ios_chat",
+    category: "AI Tools",
+    tags: ["Agent", "Productivity"],
+    referral: true,
+  },
+  {
+    id: "40",
+    title: "Muse",
+    description: "A personal AI agent. Redeem my code UGVR14 in Settings within 48 hours of joining.",
+    url: "https://muse.ai/join",
+    category: "AI Tools",
+    tags: ["Agent", "Productivity"],
+    referral: true,
+  },
+  {
+    id: "41",
+    title: "Instinct",
+    description: "An AI tool I've been enjoying lately. Join with my invite link.",
+    url: "https://app.instinct.com/invite?t=trustint",
+    category: "AI Tools",
+    tags: ["AI"],
+    referral: true,
   },
 ];

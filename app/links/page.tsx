@@ -34,7 +34,7 @@ const CATEGORY_ICONS: Record<BookmarkCategory, React.ReactNode> = {
   Tools: <Wrench className="w-3.5 h-3.5" />,
   Reading: <BookOpen className="w-3.5 h-3.5" />,
   Inspiration: <Sparkles className="w-3.5 h-3.5" />,
-  AI: <Bot className="w-3.5 h-3.5" />,
+  "AI Tools": <Bot className="w-3.5 h-3.5" />,
 };
 
 const CATEGORY_COLORS: Record<BookmarkCategory, string> = {
@@ -43,7 +43,7 @@ const CATEGORY_COLORS: Record<BookmarkCategory, string> = {
   Tools: "bg-amber-500/10 text-amber-400 border-amber-500/20 hover:border-amber-500/50",
   Reading: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:border-emerald-500/50",
   Inspiration: "bg-pink-500/10 text-pink-400 border-pink-500/20 hover:border-pink-500/50",
-  AI: "bg-orange-500/10 text-orange-400 border-orange-500/20 hover:border-orange-500/50",
+  "AI Tools": "bg-orange-500/10 text-orange-400 border-orange-500/20 hover:border-orange-500/50",
 };
 
 const CATEGORY_ACTIVE: Record<BookmarkCategory, string> = {
@@ -52,7 +52,7 @@ const CATEGORY_ACTIVE: Record<BookmarkCategory, string> = {
   Tools: "bg-amber-500 text-white border-amber-500",
   Reading: "bg-emerald-500 text-white border-emerald-500",
   Inspiration: "bg-pink-500 text-white border-pink-500",
-  AI: "bg-orange-500 text-white border-orange-500",
+  "AI Tools": "bg-orange-500 text-white border-orange-500",
 };
 
 function getDomain(url: string): string {
@@ -180,7 +180,7 @@ export default function LinksPage() {
               return (
                 <button
                   key={cat}
-                  id={`filter-${cat.toLowerCase()}`}
+                  id={`filter-${cat.toLowerCase().replace(/\s+/g, "-")}`}
                   onClick={() => setActiveCategory(cat)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm font-semibold transition-all duration-200 ${isActive
                     ? CATEGORY_ACTIVE[cat]
@@ -276,7 +276,7 @@ function BookmarkCard({
       id={`bookmark-${bookmark.id}`}
       href={bookmark.url}
       target="_blank"
-      rel="noopener noreferrer"
+      rel={bookmark.referral ? "noopener noreferrer sponsored" : "noopener noreferrer"}
       className="bookmark-card group relative flex flex-col justify-between gap-4 p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[#090F05]/20 dark:hover:border-white/20 hover:shadow-[0_12px_32px_rgba(9,15,5,0.12)] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.3)] transition-all duration-300 overflow-hidden"
     >
       {/* Background Layers — dark-mode hover takeover only */}
