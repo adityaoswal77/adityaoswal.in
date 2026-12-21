@@ -143,3 +143,17 @@ Light mode wasn't getting traction, so the homepage and `/work` were reworked ov
 - Checked: `tsc`, lint, banned-term sweep, browser check at 1440 and 390 in light and dark with reduced motion (no overflow, broken images or console errors), og tags. Not checked: the full production build still fails in this sandbox on an unrelated route; research sources could not be opened here.
 - Source material (briefs, transcripts, links, name map) is in a private Notion page, not in this repo.
 - Tax prototype: the existing clickable prototype was re-branded in place (wordmark "workspace", Pro pill dropped, neutral client names, internal "instead" identifiers renamed), given a neutral route at `/work/ai-tax-workspace/prototype` with its own share image, and linked from the tax case study. `/instead/prototype` keeps working with the same component. The rental prototype is a cleaned copy of the coded Vite site (prices, cities, counts, founders, quotes and its case-study page removed, checked route by route and through all booking steps) hosted on Cloudflare Pages and linked from the rental case study. The cleaned source was pushed to `main` of the private casestudy repo and the Pages project builds from it (it first ran with empty build settings and briefly served the raw repo files, and some of those stayed cached at the edge, so the project was recreated as `rental-academy-site` with `pnpm build` / `dist` / `NODE_VERSION=22` and the old project, `rental-academy-prototype`, was deleted). The case study links to `rental-academy-site.pages.dev`.
+
+---
+
+## 2026-12-21
+
+### Instead concept case study named after the company
+
+- `/work/ai-tax-workspace` now carries the company name, in the style of rachelchen.tech ("OpenAI x Hardware", tagged Concept): "Instead x AI Workspace" on the work card, the page hero and the page and prototype metadata. This reverses the Nov 24 rule to keep the tax page generic. The route and slug are unchanged.
+- The copy calls the product Instead (hero description, Context section, home-screen alt text). Still no founder, price, count or testimonial from the brief, and the "Concept / Not shipped, not tested with users" label stays.
+- The clickable prototype's wordmark reads "Instead" (`components/instead/Prototype.tsx`, shared with `/instead/prototype`). Client names inside it stay neutral.
+- Retook the five final screens (`home`, `client-scoped`, `needs-you-thread`, `start-workflow-menu`, `workflows-tab`) from the prototype with Playwright at 1440×900 and 2x, with the Next.js dev badge and scroll bar hidden, and swapped them in as same-size webp. The five `direction-*` exploration images still show the old neutral mark.
+- The Rental Academy case study stays generic.
+- Not done: the case study's share image (`work-ai-tax-workspace` in `og-images.json`) still has the old "AI Tax Workspace" title and needs re-saving in `/link-previews`.
+- Checked: `tsc`, hero at 1440 in the browser. Not checked: full production build.

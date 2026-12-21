@@ -17,6 +17,15 @@ interface Entry {
 
 const CHANGELOG: Entry[] = [
   {
+    date: "2026-12-21",
+    hash: "774ee8e",
+    title: "Tax case study now names Instead",
+    changes: [
+      { type: "content", description: "The AI workspace case study is titled \"Instead x AI Workspace\", tagged Concept, and the copy names the product it was designed for" },
+      { type: "content", description: "The clickable prototype shows the Instead wordmark, and the five final screens on the page are retaken to match" },
+    ],
+  },
+  {
     date: "2026-11-24",
     hash: "f9259a6",
     title: "Clickable prototype on the rental case study",
