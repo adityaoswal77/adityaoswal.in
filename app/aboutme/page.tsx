@@ -3,7 +3,7 @@
 import React, { useRef, useLayoutEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Gravity, { MatterBody } from "@/components/fancy/physics/gravity";
-import { ArrowLeft, ArrowUpRight, Palette, TestTube2, Cpu, PenTool, Wind, Code2, Zap, Triangle, Users, Sparkles, Bot, Compass } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Palette, TestTube2, Cpu, PenTool, Wind, Code2, Zap, Triangle, Users, Sparkles, Bot, Compass, Mic } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Collaborations from '@/components/Collaborations';
@@ -407,6 +407,7 @@ const Toolstack = () => {
     { name: "Claude Duet", icon: Sparkles, href: "https://claude.ai/duet-invite/GGNNbGkNOA?e=ios_chat" },
     { name: "Muse", icon: Bot, href: "https://muse.ai/join", note: "Code UGVR14" },
     { name: "Instinct", icon: Compass, href: "https://app.instinct.com/invite?t=trustint" },
+    { name: "Wispr Flow", icon: Mic, href: "https://wisprflow.ai/r?ADITYA4221" },
     { name: "Adobe Suite", icon: PenTool },
     { name: "Webflow", icon: Wind },
     { name: "VS Code", icon: Code2 },
