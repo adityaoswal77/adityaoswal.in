@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { linkPreview } from "@/lib/link-previews/metadata";
 
-const title = "AI Workspace for Tax Professionals";
+const title = "Instead x AI Workspace";
 const description =
-  "Concept case study: a chat-first home screen for an AI workspace that tax professionals use to manage many clients and run workflows.";
+  "Concept case study: a chat-first home screen for Instead, the AI workspace tax professionals use to manage many clients and run workflows.";
 
 export const metadata: Metadata = {
   title,

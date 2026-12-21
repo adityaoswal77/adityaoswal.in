@@ -65,10 +65,10 @@ export const PROJECTS = [
     },
     {
         id: 8,
-        title: "AI Tax Workspace",
+        title: "Instead x AI Workspace",
         category: ["Product Design", "Concept"],
         span: "md:col-span-2",
-        description: "A chat-first home screen for tax pros managing many clients.",
+        description: "A concept home screen for Instead, an AI workspace for tax pros managing many clients.",
         color: "from-teal-600",
         accent: "#0f766e",
         pastel: "#D6EBC4",

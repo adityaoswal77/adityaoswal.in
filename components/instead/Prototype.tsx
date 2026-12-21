@@ -199,7 +199,7 @@ export function Prototype({ backHref }: { backHref: string }) {
         <Link href={backHref} aria-label="Back to overview" title="Back to overview" className={`-ml-1 ${ICON_BTN}`}>
           <ArrowLeft className="h-4 w-4" aria-hidden />
         </Link>
-        <span className="text-[26px] font-black leading-none tracking-tight">workspace</span>
+        <span className="text-[26px] font-black leading-none tracking-tight">Instead</span>
         <button type="button" aria-label="Collapse sidebar" onClick={() => setLeftOpen(false)} className={`ml-auto ${ICON_BTN}`}>
           <PanelLeftClose className="h-4 w-4" />
         </button>

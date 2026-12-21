@@ -77,16 +77,16 @@ const Hero = () => {
             ref={titleRef}
             className="text-[2.5rem] sm:text-6xl md:text-8xl lg:text-[9.5rem] font-bold leading-[0.85] tracking-normal uppercase text-[var(--foreground)]"
           >
-            AI Tax
+            Instead x
             <br />
-            <span className="italic font-light text-[var(--muted)]">Workspace</span>
+            <span className="italic font-light text-[var(--muted)]">AI Workspace</span>
           </h1>
 
           <p
             ref={descriptionRef}
             className="text-lg md:text-2xl font-medium leading-relaxed text-[var(--muted)] max-w-3xl"
           >
-            A concept for the home screen of an AI workspace for tax professionals. Chat is the main way in, and the work runs behind it as workflows.
+            A concept for the home screen of Instead, an AI workspace for tax professionals. Chat is the main way in, and the work runs behind it as workflows.
           </p>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pt-16 border-t border-[var(--border)]">
@@ -577,7 +577,7 @@ const ContextSection = () => (
   <Section title="Context">
     <div className="space-y-10 max-w-4xl">
       <Lead>
-        The product is an AI workspace that tax professionals use to run their practice. It already exists and works. The brief was to rethink how a pro lands and gets oriented when they open it. A few ground rules came with it.
+        The product is Instead, an AI workspace that tax professionals use to run their practice. It already exists and works. The brief was to rethink how a pro lands and gets oriented when they open it. A few ground rules came with it.
       </Lead>
       <List items={CONTEXT} />
     </div>
@@ -689,7 +689,7 @@ const FinalDirectionSection = () => (
       <div className="space-y-16">
         <Shot
           file="home.webp"
-          alt="The default home screen of a chat-first workspace for tax professionals: a client sidebar on the left, a large message box under a heading that asks how it can support your firm today, workflow shortcut chips, a list of five items that need the user, and a panel of running workflows on the right."
+          alt="The default home screen of Instead, a chat-first workspace for tax professionals: a client sidebar on the left, a large message box under a heading that asks how it can support your firm today, workflow shortcut chips, a list of five items that need the user, and a panel of running workflows on the right."
           label="Home"
           caption="The message box in the middle, workflow shortcuts under it, the Needs you list, and running workflows on the right."
         />
