@@ -90,6 +90,7 @@ Copy `.env.example` to `.env.local` (gitignored) and restart `npm run dev`.
 - `NVIDIA_CHAT_MODEL` — optional model override. Defaults to `nv-mistralai/mistral-nemo-12b-instruct`. NVIDIA retires hosted models (the previous one returned `410 Gone` from 2026-08-26), so check `curl https://integrate.api.nvidia.com/v1/models` when chat stops answering.
 - `BLOB_READ_WRITE_TOKEN` — optional, logs chat questions to Vercel Blob.
 - `LOGS_SECRET` — optional, needed to use `/api/admin/logs`. Send it in the `x-logs-secret` header.
+- `NEXT_PUBLIC_POSTHOG_KEY` — optional, visitor numbers in PostHog. Set it for Production only.
 
 Don't run `npm run build` while `npm run dev` is running: both write to `.next`, and the dev server then fails with `__webpack_modules__[moduleId] is not a function` or `Cannot find module './873.js'`. Stop dev, delete `.next`, and start it again.
 

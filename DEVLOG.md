@@ -187,3 +187,16 @@ Docs
 - Added `docs/ARCHITECTURE.md` and replaced the March snapshot in `.claude/context.md` with a pointer to it. README corrected (status, default theme, chat providers).
 
 Checked: `tsc`, lint, a full production build, 25 routes at 1440 and 390 in light and dark, and the chat and logs routes against local stand-ins for the providers and the log store. Not checked: the live providers and the live log store.
+
+---
+
+## 2026-12-30
+
+### Visitor numbers with PostHog
+
+- `instrumentation-client.ts` loads `posthog-js` (1.368.0) in its own chunk and counts one pageview per page, in-app navigation included. Shared first-load JS is unchanged (102 kB).
+- Needs `NEXT_PUBLIC_POSTHOG_KEY` in Vercel, Production only. Without it nothing loads, so previews and local runs send nothing.
+- Session recording is switched off in the code, because it is on by default in the PostHog project.
+- Vercel Analytics stays. Its numbers can't be read through an API on the free plan, which is why PostHog was added.
+
+Checked: `tsc`, a production build, and both kinds of navigation in a browser against a local stand-in for PostHog.

@@ -49,7 +49,7 @@ To read the logs: `curl -H "x-logs-secret: $LOGS_SECRET" "https://adityaoswal.in
 
 ## Environment variables
 
-`.env.example` lists them all. The site builds and runs with none set: the chat then shows its fallback message, logs are not saved and the logs endpoint returns 401. `VERCEL_ENV` decides whether draft posts and unfilled placeholders show.
+`.env.example` lists them all. The site builds and runs with none set: the chat then shows its fallback message, logs are not saved and the logs endpoint returns 401. `VERCEL_ENV` decides whether draft posts and unfilled placeholders show. `NEXT_PUBLIC_POSTHOG_KEY` (Production only) turns on visitor numbers, `instrumentation-client.ts`.
 
 ## Checks
 
