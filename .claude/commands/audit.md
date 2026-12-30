@@ -6,7 +6,7 @@ Runs a comprehensive audit workflow:
 Check for vulnerabilities, edge cases and security
 
 1. **Update devlog** — Append timestamp and audit summary to `DEVLOG.md`
-2. **Save context** — Export current project state to `.claude/context.md`
+2. **Save context** — Update `docs/ARCHITECTURE.md` where the project has changed
 3. **Build website** — Run `npm run build` to check for TypeScript/build errors
 4. **Commit to main** — Stage changes and commit with message `"audit: devlog + context update"`
 

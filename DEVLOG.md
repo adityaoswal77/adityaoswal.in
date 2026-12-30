@@ -157,3 +157,33 @@ Light mode wasn't getting traction, so the homepage and `/work` were reworked ov
 - The Rental Academy case study stays generic.
 - Not done: the case study's share image (`work-ai-tax-workspace` in `og-images.json`) still has the old "AI Tax Workspace" title and needs re-saving in `/link-previews`.
 - Checked: `tsc`, hero at 1440 in the browser. Not checked: full production build.
+
+---
+
+## 2026-12-29
+
+### Review and fixes
+
+Chat
+
+- The route now accepts only user and assistant text turns, caps the body, reply length and requests per visitor, and returns 400 instead of 500 for a malformed body.
+- A provider that never answers no longer blocks the next one (12s to start), SDK retries are off (all providers failing took 18s to reach the fallback, now under a second), and a reply stops generating when the visitor leaves.
+- Chat logs carry the conversation id, so messages from one chat can be grouped, and no IP address.
+- `/api/admin/logs` pages through every log, for both listing and purging.
+- "Reopen the chat to start a fresh conversation" now works. The card stays mounted, so the 10 messages used to stick until a page reload.
+
+Site
+
+- `next build` no longer needs `cdn.jsdelivr.net`: the icon's joystick is inlined in `app/icon.tsx`. This was the failure noted in the entries of 24 Nov and 21 Dec.
+- `/playground` had the homepage as its canonical URL and its title repeated the name. The structured data still listed AliveCor as the employer and linked the wrong GitHub profile.
+- On phones the Playground colour picker sat on top of the chat button, and two Playground pages scrolled sideways. Between 768 and 1279px the pause control covered part of the nav, so it now sits below it.
+- Neon Fintech had near-black text on black in dark mode. Coloured labels on `/links` and `/changelog` were below 3:1 in light mode.
+- Two back links labelled Playground went to `/work`, and the Design System page's "Year In Review" link did too.
+- Keyboard and screen reader: Playground photos can be opened from the keyboard, the lightbox, zoomed images and the chat return focus when closed, chat replies are announced, and the skills toggle on `/aboutme` keeps focus.
+- Reduced motion now also covers seven page heroes, `/links`, the dark hero shader and the resting character.
+
+Docs
+
+- Added `docs/ARCHITECTURE.md` and replaced the March snapshot in `.claude/context.md` with a pointer to it. README corrected (status, default theme, chat providers).
+
+Checked: `tsc`, lint, a full production build, 25 routes at 1440 and 390 in light and dark, and the chat and logs routes against local stand-ins for the providers and the log store. Not checked: the live providers and the live log store.
