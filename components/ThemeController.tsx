@@ -46,7 +46,7 @@ export const ThemeController = () => {
   }, [activeColor, mounted]);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 backdrop-blur-md transition-all hover:bg-[var(--card)]/80 shadow-lg">
+    <div className="fixed bottom-6 right-24 z-50 flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 backdrop-blur-md transition-all hover:bg-[var(--card)]/80 shadow-lg">
       <span className="mr-2 hidden md:block text-xs font-mono font-bold uppercase tracking-widest text-[var(--muted)]">
         Vibe
       </span>

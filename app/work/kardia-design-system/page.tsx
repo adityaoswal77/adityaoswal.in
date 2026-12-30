@@ -36,6 +36,7 @@ const Hero = () => {
   const descriptionRef = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1.2 } });
 
@@ -876,7 +877,7 @@ const Learnings = () => (
 const NextProject = () => (
   <section className="px-6 py-40 bg-[var(--background)] border-t border-[var(--border)]">
     <div className="max-w-6xl mx-auto">
-      <Link href="/work" className="group block">
+      <Link href="/work/year-in-review" className="group block">
         <p className="text-[14px] uppercase tracking-[0.2em] font-bold text-[var(--muted)] mb-8 block">Next Exploration</p>
         <div className="flex items-center justify-between">
           <h2 className="text-5xl md:text-8xl font-black uppercase tracking-normal text-[var(--foreground)] group-hover:italic transition-all duration-500 group-hover:opacity-70">

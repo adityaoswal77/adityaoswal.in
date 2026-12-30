@@ -329,7 +329,7 @@ const InteractiveSkills = () => {
     "Figma", "Framer", "Origami Studio",
   ];
 
-  const Toggle = () => (
+  const toggle = (
     <button
       type="button"
       onClick={() => setIsPhysics((p) => !p)}
@@ -345,7 +345,7 @@ const InteractiveSkills = () => {
   );
 
   return (
-    <Section title="Core Skills" rightHeader={<Toggle />}>
+    <Section title="Core Skills" rightHeader={toggle}>
       {isPhysics ? (
         <div className="relative w-full h-[70vh] min-h-[500px] rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
           <p className="absolute top-5 left-5 z-10 text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--muted)] pointer-events-none">
@@ -447,7 +447,7 @@ const Toolstack = () => {
               href={tool.href}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              aria-label={`${tool.name} (opens in a new tab)`}
+              aria-label={`${tool.name}${tool.note ? ` ${tool.note}` : ""} (opens in a new tab)`}
               className={tileClass}
             >
               {content}

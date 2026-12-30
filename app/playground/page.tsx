@@ -138,6 +138,16 @@ function Lightbox({
   hasPrev: boolean;
   hasNext: boolean;
 }) {
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+  const isOpen = item !== null;
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    return () => opener?.focus();
+  }, [isOpen]);
+
   React.useEffect(() => {
     if (!item) return;
     const handler = (e: KeyboardEvent) => {
@@ -156,6 +166,9 @@ function Lightbox({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={item.label}
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
         onClick={onClose}
       >
@@ -168,6 +181,7 @@ function Lightbox({
           onClick={(e) => e.stopPropagation()}
         >
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             className="absolute -top-12 right-0 text-white/60 hover:text-white transition-colors z-10"
@@ -247,6 +261,14 @@ function GalleryCard({
       transition={{ duration: 0.4, ease: "easeOut" }}
       className={`${colClass} ${aspectClass} md:aspect-auto group cursor-pointer relative overflow-hidden rounded-lg bg-[var(--card)]`}
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${item.label}`}
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        onClick();
+      }}
     >
       <div className="relative w-full h-full">
         <Image

@@ -3,13 +3,14 @@ import { linkPreview } from "@/lib/link-previews/metadata";
 import { ThemeController } from "@/components/ThemeController";
 import { ScrollProgress } from "@/components/ScrollProgress";
 
-const title = "Playground | Aditya Oswal";
+const title = "Playground";
 const description = "Design experiments and interactive components";
 
 export const metadata: Metadata = {
   title,
   description,
-  ...linkPreview("/playground", { title, description }),
+  alternates: { canonical: "https://adityaoswal.in/playground" },
+  ...linkPreview("/playground", { title: "Playground | Aditya Oswal", description }),
 };
 
 export default function PlaygroundLayout({

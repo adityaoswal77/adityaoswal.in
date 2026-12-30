@@ -15,6 +15,7 @@ const Hero = () => {
   const descriptionRef = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1.2 } });
@@ -36,7 +37,7 @@ const Hero = () => {
         <Link
           href="/work"
           aria-label="Navigate back to work page"
-          className="inline-flex items-center gap-2 mb-8 md:mb-12 text-[#1A1A1A]/60 hover:text-[#1A1A1A] focus:text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#1A1A1A] focus:ring-offset-2 focus:ring-offset-[#F9F8F6] rounded transition-colors font-mono text-[14px] uppercase tracking-widest min-h-[44px] min-w-[44px]"
+          className="inline-flex items-center gap-2 mb-8 md:mb-12 text-[#1A1A1A]/60 hover:text-[#1A1A1A] focus:text-[#1A1A1A] dark:text-white/60 dark:hover:text-white dark:focus:text-white focus:outline-none focus:ring-2 focus:ring-[#1A1A1A] focus:ring-offset-2 focus:ring-offset-[#F9F8F6] dark:focus:ring-white dark:focus:ring-offset-black rounded transition-colors font-mono text-[14px] uppercase tracking-widest min-h-[44px] min-w-[44px]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back</span>
@@ -49,7 +50,7 @@ const Hero = () => {
           >
             Mobile App
           </span>
-          <span className="font-mono text-[14px] uppercase tracking-widest text-[#1A1A1A]/60" aria-label="Industry: FinTech">
+          <span className="font-mono text-[14px] uppercase tracking-widest text-[#1A1A1A]/60 dark:text-white/60" aria-label="Industry: FinTech">
             FinTech
           </span>
         </div>
@@ -63,7 +64,7 @@ const Hero = () => {
 
         <p
           ref={descriptionRef}
-          className="text-base sm:text-lg md:text-xl lg:text-2xl font-medium leading-relaxed text-[#1A1A1A]/80 max-w-3xl"
+          className="text-base sm:text-lg md:text-xl lg:text-2xl font-medium leading-relaxed text-[#1A1A1A]/80 dark:text-white/80 max-w-3xl"
         >
           Product design for a mobile banking app.
         </p>

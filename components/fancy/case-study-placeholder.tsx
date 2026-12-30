@@ -15,7 +15,7 @@ const CaseStudyPlaceholder = () => {
             </div>
 
             <div className="max-w-4xl mx-auto text-center relative z-10">
-                <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-indigo-500/20 bg-indigo-500/5 text-indigo-400">
+                <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-indigo-500/20 bg-indigo-500/5 text-indigo-600 dark:text-indigo-400">
                     <div className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
                     <span className="text-xs font-bold uppercase tracking-[0.2em]">Case Study In Progress</span>
                 </div>

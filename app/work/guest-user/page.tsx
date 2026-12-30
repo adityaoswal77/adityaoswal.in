@@ -17,6 +17,7 @@ const Hero = () => {
   const descriptionRef = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1.2 } });
       tl.from(metaRef.current, { y: 30, opacity: 0, duration: 0.8 })
@@ -234,7 +235,9 @@ const StagesSidebar = () => {
               aria-current={isActive ? 'step' : undefined}
               type="button"
               onClick={() =>
-                document.getElementById(stage.id)?.scrollIntoView({ behavior: 'smooth' })
+                document.getElementById(stage.id)?.scrollIntoView({
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                })
               }
               className="text-left group"
             >
@@ -383,7 +386,7 @@ export default function GuestEKGRecording() {
                       <p className="text-[14px] font-bold text-[var(--foreground)] mb-6">Ideation 3 — Winning Flow</p>
                       <div className="grid grid-cols-2 gap-8">
                         <div>
-                          <div className="text-4xl md:text-5xl font-black text-emerald-400">96.8%</div>
+                          <div className="text-4xl md:text-5xl font-black text-emerald-600 dark:text-emerald-400">96.8%</div>
                           <div className="text-[12px] text-[var(--muted)] font-bold mt-2">Success Rate</div>
                         </div>
                         <div>
@@ -396,11 +399,11 @@ export default function GuestEKGRecording() {
                       <p className="text-[14px] font-bold text-[var(--muted)] mb-6">Existing Flow</p>
                       <div className="grid grid-cols-2 gap-8">
                         <div>
-                          <div className="text-4xl md:text-5xl font-black text-rose-400/80">36.7%</div>
+                          <div className="text-4xl md:text-5xl font-black text-rose-500 dark:text-rose-400/80">36.7%</div>
                           <div className="text-[12px] text-[var(--muted)] font-bold mt-2">Success Rate</div>
                         </div>
                         <div>
-                          <div className="text-4xl md:text-5xl font-black text-rose-400/80">63.3%</div>
+                          <div className="text-4xl md:text-5xl font-black text-rose-500 dark:text-rose-400/80">63.3%</div>
                           <div className="text-[12px] text-[var(--muted)] font-bold mt-2">Drop-off</div>
                         </div>
                       </div>
@@ -437,11 +440,11 @@ export default function GuestEKGRecording() {
                 <p className="text-[14px] font-bold text-[var(--muted)]">Guest recording over time (avg. figures, since Q3 2024)</p>
                 <div className="space-y-0">
                   <div className="border-t border-[var(--border)] py-12 flex flex-col md:flex-row md:items-center gap-4 md:gap-12">
-                    <div className="text-5xl md:text-7xl font-black text-emerald-400">+2.5%</div>
+                    <div className="text-5xl md:text-7xl font-black text-emerald-600 dark:text-emerald-400">+2.5%</div>
                     <div className="text-[14px] font-bold text-[var(--muted)]">iOS Users</div>
                   </div>
                   <div className="border-t border-[var(--border)] py-12 flex flex-col md:flex-row md:items-center gap-4 md:gap-12">
-                    <div className="text-5xl md:text-7xl font-black text-emerald-400">+3.8%</div>
+                    <div className="text-5xl md:text-7xl font-black text-emerald-600 dark:text-emerald-400">+3.8%</div>
                     <div className="text-[14px] font-bold text-[var(--muted)]">Android Users</div>
                   </div>
                 </div>

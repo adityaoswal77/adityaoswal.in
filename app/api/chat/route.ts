@@ -1,5 +1,5 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { streamText, convertToModelMessages, type LanguageModel, type UIMessage } from "ai";
+import { streamText, type LanguageModel } from "ai";
 import { put } from "@vercel/blob";
 
 // Hosted models get retired and keys lapse (NVIDIA's llama-3.1-8b-instruct returned 410 Gone from
@@ -112,55 +112,86 @@ RULES
 
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_LENGTH = 500;
+const MAX_BODY_LENGTH = 100_000;
+const MAX_OUTPUT_TOKENS = 500;
+const FIRST_TOKEN_TIMEOUT_MS = 12_000;
+
+export const maxDuration = 60;
+
+// Requests per visitor, counted in memory on each server instance.
+const RATE_LIMIT = 30;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const visits = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  if (visits.size > 5000) {
+    for (const [key, visit] of visits) if (visit.resetAt <= now) visits.delete(key);
+  }
+  const visit = visits.get(ip);
+  if (!visit || visit.resetAt <= now) {
+    visits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return false;
+  }
+  visit.count += 1;
+  return visit.count > RATE_LIMIT;
+}
+
+type ChatMessage = { role: "user" | "assistant"; content: string };
+
+// The history is sent by the browser, so accept only what the chat card produces: user and
+// assistant turns, reduced to their text. Returns null when the shape is wrong.
+function parseMessages(value: unknown): ChatMessage[] | null {
+  if (!Array.isArray(value)) return null;
+  const messages: ChatMessage[] = [];
+  for (const item of value) {
+    const { role, parts } = (item ?? {}) as { role?: unknown; parts?: unknown };
+    if ((role !== "user" && role !== "assistant") || !Array.isArray(parts)) return null;
+    const content = parts
+      .map((p) => (p?.type === "text" && typeof p.text === "string" ? p.text : ""))
+      .join("")
+      .slice(0, MAX_MESSAGE_LENGTH);
+    if (content.trim()) messages.push({ role, content });
+  }
+  return messages;
+}
 
 export async function POST(req: Request) {
-  let body: { messages?: unknown };
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (isRateLimited(ip)) {
+    return new Response("Too many requests", { status: 429 });
+  }
+
+  let body: { id?: unknown; messages?: unknown } | null;
   try {
-    body = await req.json();
+    const raw = await req.text();
+    if (raw.length > MAX_BODY_LENGTH) return new Response("Request too large", { status: 413 });
+    body = JSON.parse(raw);
   } catch {
     return new Response("Bad request", { status: 400 });
   }
 
-  if (!Array.isArray(body.messages)) {
+  const history = parseMessages(body?.messages);
+  if (!history || history.at(-1)?.role !== "user") {
     return new Response("Bad request", { status: 400 });
   }
 
-  const rawMessages = body.messages as UIMessage[];
-
   // Reject if user has sent more messages than the session limit
-  const userCount = rawMessages.filter((m) => m.role === "user").length;
+  const userCount = history.filter((m) => m.role === "user").length;
   if (userCount > MAX_MESSAGES) {
     return new Response("Session limit reached", { status: 429 });
   }
 
-  // Limit message count and per-message length
-  const messages = rawMessages
-    .slice(-MAX_MESSAGES * 2) // keep last N exchanges (user + assistant pairs)
-    .map((m) => ({
-      ...m,
-      parts: Array.isArray(m.parts)
-        ? m.parts.map((p) =>
-            p && typeof p === "object" && "type" in p && p.type === "text" && typeof (p as { text?: unknown }).text === "string"
-              ? { ...p, text: (p as { text: string }).text.slice(0, MAX_MESSAGE_LENGTH) }
-              : p
-          )
-        : m.parts,
-    }));
+  const messages = history.slice(-MAX_MESSAGES * 2); // keep last N exchanges (user + assistant pairs)
 
-  // Build log entry
-  const lastUserMessage = rawMessages.filter((m) => m.role === "user").at(-1);
-  const question = lastUserMessage?.parts
-    ?.filter((p): p is { type: "text"; text: string } => p.type === "text")
-    .map((p) => p.text)
-    .join("") ?? "";
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  // Build log entry. `chat` is the random id useChat gives each conversation; no IP is stored.
   const now = new Date();
   const logEntry = {
     event: "adios_chat",
     ts: now.toISOString(),
-    ip,
+    chat: typeof body?.id === "string" ? body.id.slice(0, 32) : "unknown",
     msgNum: userCount,
-    q: question.slice(0, 300),
+    q: messages[messages.length - 1].content.slice(0, 300),
   };
 
   // Log to Vercel function logs (visible in dashboard)
@@ -168,19 +199,21 @@ export async function POST(req: Request) {
 
   // Persist to Vercel Blob — fire and forget, don't block the stream
   const dateStr = now.toISOString().slice(0, 10); // YYYY-MM-DD
-  const key = `logs/${dateStr}/${now.getTime()}-${Math.random().toString(36).slice(2, 8)}.json`;
-  put(key, JSON.stringify(logEntry), { access: "public", addRandomSuffix: false }).catch(() => {
+  const key = `logs/${dateStr}/${now.getTime()}.json`;
+  put(key, JSON.stringify(logEntry), { access: "public", addRandomSuffix: true }).catch(() => {
     // Non-critical — log to console if blob write fails
     console.error("blob write failed for", key);
   });
 
   const FALLBACK = "Oof — Adi.Os has used up all his brain tokens for now. 🪫 Reach out to Aditya directly on [LinkedIn](https://linkedin.com/in/oswaladitya) in the meantime!";
 
-  const modelMessages = await convertToModelMessages(messages);
   const candidates = getCandidates();
   if (candidates.length === 0) {
     console.error(JSON.stringify({ event: "adios_no_provider" }));
   }
+
+  // Aborted when the visitor leaves, so an abandoned reply stops generating.
+  const left = new AbortController();
 
   // streamText reports API failures through onError and ends textStream quietly instead of
   // throwing, so an empty stream is the failure signal as well as a thrown error.
@@ -189,27 +222,45 @@ export async function POST(req: Request) {
       const enc = new TextEncoder();
       let sent = false;
       for (const { name, model } of candidates) {
+        const logError = (error: unknown) => {
+          if (left.signal.aborted) return;
+          console.error(JSON.stringify({ event: "adios_stream_error", provider: name, error: String(error) }));
+        };
+        // A provider that accepts the request but never answers would otherwise block the fallback.
+        const stalled = new AbortController();
+        const timer = setTimeout(() => {
+          logError(`no reply in ${FIRST_TOKEN_TIMEOUT_MS}ms`);
+          stalled.abort();
+        }, FIRST_TOKEN_TIMEOUT_MS);
         try {
           const result = streamText({
             model,
             system: SYSTEM_PROMPT,
-            messages: modelMessages,
-            onError: ({ error }) => {
-              console.error(JSON.stringify({ event: "adios_stream_error", provider: name, error: String(error) }));
-            },
+            messages,
+            maxOutputTokens: MAX_OUTPUT_TOKENS,
+            maxRetries: 0, // the next provider is the retry
+            abortSignal: AbortSignal.any([left.signal, stalled.signal]),
+            onError: ({ error }) => logError(error),
           });
           for await (const chunk of result.textStream) {
             if (!chunk) continue;
+            clearTimeout(timer);
             sent = true;
             controller.enqueue(enc.encode(chunk));
           }
         } catch (error) {
-          console.error(JSON.stringify({ event: "adios_stream_error", provider: name, error: String(error) }));
+          logError(error);
+        } finally {
+          clearTimeout(timer);
         }
+        if (left.signal.aborted) return;
         if (sent) break;
       }
       if (!sent) controller.enqueue(enc.encode(FALLBACK));
       controller.close();
+    },
+    cancel() {
+      left.abort();
     },
   });
 

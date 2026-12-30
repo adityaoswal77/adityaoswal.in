@@ -55,9 +55,10 @@ export default function Footer() {
   }, []);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard?.writeText(email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {}); // blocked in some in-app browsers: don't claim it was copied
   };
 
   return (
@@ -126,7 +127,7 @@ export default function Footer() {
           {/* Right: nav columns */}
           <div className="flex gap-16 pt-2">
             {NAV_COLS.map((col, i) => (
-              <nav key={i} className="flex flex-col gap-5">
+              <nav key={i} aria-label={i === 0 ? "Site" : "Profiles"} className="flex flex-col gap-5">
                 {col.map((link) =>
                   link.external ? (
                     <a

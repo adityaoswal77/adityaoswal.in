@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MockupVideo } from "@/components/WorkCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +17,7 @@ const Hero = () => {
   const descriptionRef = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1.2 } });
       tl.from(metaRef.current, { y: 30, opacity: 0, duration: 0.8 })
@@ -121,6 +123,7 @@ const Section = ({ title, children, className = "" }: { title?: string; children
   const contentRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const elementsToAnimate = [contentRef.current].filter(Boolean);
       if (titleRef.current) elementsToAnimate.unshift(titleRef.current);
@@ -212,16 +215,12 @@ export default function InterestingPlaces() {
             </div>
 
             {/* Project Video Demo */}
-            <a href='https://interestingplaces.in' target="_blank" className="block mt-24">
+            <a href='https://interestingplaces.in' target="_blank" rel="noopener noreferrer" aria-label="Visit interestingplaces.in" className="block mt-24">
               <figure className="group/demo relative w-full overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-zinc-900/50 hover:border-[var(--primary)]/30 transition-all duration-500 shadow-2xl">
                 <div className="relative aspect-video w-full">
-                  <video
+                  <MockupVideo
                     src="/assets/interestingplaces-video.mov"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover/demo:scale-[1.02]"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
                   />
 
                   {/* Themed Glow Overlay */}
@@ -261,7 +260,7 @@ export default function InterestingPlaces() {
         </Section>
 
         <section className="px-6 py-40 bg-[var(--background)] border-t border-[var(--border)]">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12">
             <div>
               <p className="text-[14px] uppercase tracking-[0.2em] font-bold text-[var(--muted)] mb-4">Live at</p>
               <a
@@ -270,7 +269,7 @@ export default function InterestingPlaces() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-4"
               >
-                <span className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-[var(--foreground)] group-hover:italic transition-all duration-500 group-hover:opacity-70">
+                <span className="text-[clamp(1rem,5.2vw,2.25rem)] lg:text-6xl font-black uppercase tracking-tighter text-[var(--foreground)] group-hover:italic transition-all duration-500 group-hover:opacity-70">
                   interestingplaces.in
                 </span>
                 <div className="w-16 h-16 rounded-full bg-[var(--foreground)] flex items-center justify-center text-[var(--background)] group-hover:bg-[var(--primary)] group-hover:text-white group-hover:scale-110 transition-all duration-500 shrink-0">
@@ -279,7 +278,7 @@ export default function InterestingPlaces() {
               </a>
             </div>
             <Link
-              href="/work"
+              href="/playground"
               className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors font-mono text-[14px] uppercase tracking-widest shrink-0"
             >
               <ArrowLeft className="h-4 w-4" />

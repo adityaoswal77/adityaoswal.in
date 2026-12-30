@@ -408,13 +408,13 @@ const CHANGELOG: Entry[] = [
 ];
 
 const TYPE_STYLES: Record<ChangeType, { label: string; className: string }> = {
-  fix:      { label: "fix",      className: "text-orange-400 border-orange-400/30 bg-orange-400/5" },
-  feat:     { label: "feat",     className: "text-indigo-400 border-indigo-400/30 bg-indigo-400/5" },
-  refactor: { label: "refactor", className: "text-purple-400 border-purple-400/30 bg-purple-400/5" },
-  perf:     { label: "perf",     className: "text-yellow-400 border-yellow-400/30 bg-yellow-400/5" },
-  content:  { label: "content",  className: "text-teal-400   border-teal-400/30   bg-teal-400/5"   },
-  seo:      { label: "seo",      className: "text-green-400  border-green-400/30  bg-green-400/5"  },
-  security: { label: "security", className: "text-red-400    border-red-400/30    bg-red-400/5"    },
+  fix:      { label: "fix",      className: "text-orange-700 dark:text-orange-400 border-orange-400/30 bg-orange-400/5" },
+  feat:     { label: "feat",     className: "text-indigo-700 dark:text-indigo-400 border-indigo-400/30 bg-indigo-400/5" },
+  refactor: { label: "refactor", className: "text-purple-700 dark:text-purple-400 border-purple-400/30 bg-purple-400/5" },
+  perf:     { label: "perf",     className: "text-yellow-700 dark:text-yellow-400 border-yellow-400/30 bg-yellow-400/5" },
+  content:  { label: "content",  className: "text-teal-700 dark:text-teal-400   border-teal-400/30   bg-teal-400/5"   },
+  seo:      { label: "seo",      className: "text-green-700 dark:text-green-400  border-green-400/30  bg-green-400/5"  },
+  security: { label: "security", className: "text-red-700 dark:text-red-400    border-red-400/30    bg-red-400/5"    },
 };
 
 export default function ChangelogPage() {

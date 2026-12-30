@@ -16,6 +16,7 @@ const Hero = () => {
   const descriptionRef = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1.2 } });
       tl.from(metaRef.current, { y: 30, opacity: 0, duration: 0.8 })
@@ -121,6 +122,7 @@ const Section = ({ title, children, className = "" }: { title?: string; children
   const contentRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const elementsToAnimate = [contentRef.current].filter(Boolean);
       if (titleRef.current) elementsToAnimate.unshift(titleRef.current);
@@ -214,7 +216,7 @@ export default function Freshfolios() {
             {/* Mockup placeholder */}
             <figure className="group/demo relative w-full overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-zinc-900/50 hover:border-[var(--primary)]/30 transition-all duration-500 shadow-2xl mt-32">
               <div className="relative aspect-video w-full">
-                <a href='https://freshfolios.com' target="_blank">
+                <a href='https://freshfolios.com' target="_blank" rel="noopener noreferrer">
                   <Image
 
                     src="/assets/Freshfolios.png"
@@ -261,7 +263,7 @@ export default function Freshfolios() {
         </Section>
 
         <section className="px-6 py-40 bg-[var(--background)] border-t border-[var(--border)]">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12">
             <div>
               <p className="text-[14px] uppercase tracking-[0.2em] font-bold text-[var(--muted)] mb-4">Live at</p>
               <a
@@ -270,7 +272,7 @@ export default function Freshfolios() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-4"
               >
-                <span className="text-5xl md:text-7xl font-black uppercase tracking-tighter text-[var(--foreground)] group-hover:italic transition-all duration-500 group-hover:opacity-70">
+                <span className="text-[clamp(1.25rem,6.6vw,3rem)] lg:text-7xl font-black uppercase tracking-tighter text-[var(--foreground)] group-hover:italic transition-all duration-500 group-hover:opacity-70">
                   freshfolios.com
                 </span>
                 <div className="w-16 h-16 rounded-full bg-[var(--foreground)] flex items-center justify-center text-[var(--background)] group-hover:bg-[var(--primary)] group-hover:text-white group-hover:scale-110 transition-all duration-500 shrink-0">
@@ -279,7 +281,7 @@ export default function Freshfolios() {
               </a>
             </div>
             <Link
-              href="/work"
+              href="/playground"
               className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors font-mono text-[14px] uppercase tracking-widest shrink-0"
             >
               <ArrowLeft className="h-4 w-4" />

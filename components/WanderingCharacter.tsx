@@ -283,15 +283,15 @@ export function WanderingCharacter() {
     const introShow = setTimeout(() => setShowIntroMessage(true), 1500);
     const introHide = setTimeout(() => setShowIntroMessage(false), 7000);
 
+    // Set before the reduced-motion return: a still character also has to rest in its corner,
+    // not on top of the page heading.
+    posRef.current = { x: window.innerWidth * 0.7, y: window.innerHeight * 0.75 };
+    applyPosition();
+
     reducedMotionRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotionRef.current) {
       return () => { clearTimeout(introShow); clearTimeout(introHide); };
     }
-
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    posRef.current = { x: vw * 0.7, y: vh * 0.75 };
-    applyPosition();
 
     const kickoff = setTimeout(() => pickNewTarget(), 3200);
     scheduleRandomExclamation();
@@ -370,16 +370,16 @@ export function WanderingCharacter() {
       <button
         type="button"
         onClick={togglePinned}
-        aria-label={pinned ? "Let character wander" : "Dock character in the chat FAB"}
+        aria-label={pinned ? "Resume wandering" : "Pause — click to stop Adi.Os"}
         title={pinned ? "Let wander" : "Dock in chat FAB"}
-        className={`hidden md:flex fixed top-5 right-5 z-50 h-8 items-center justify-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 transition-colors duration-150 ${
+        className={`hidden md:flex fixed top-24 xl:top-5 right-5 z-50 h-8 items-center justify-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 transition-colors duration-150 ${
           pinned
             ? "bg-[var(--foreground)] text-[var(--background)]"
             : "bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)]"
         }`}
       >
         {!hasClickedPin && (
-          <span className="absolute inset-0 rounded-md animate-ping bg-[var(--foreground)] opacity-20 pointer-events-none" />
+          <span className="absolute inset-0 rounded-md motion-safe:animate-ping bg-[var(--foreground)] opacity-20 pointer-events-none" />
         )}
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
           <line x1="8" y1="1" x2="8" y2="10" />

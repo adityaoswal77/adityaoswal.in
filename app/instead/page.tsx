@@ -16,7 +16,7 @@ const LINKS = [
 
 export default function InsteadLanding() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[1120px] flex-col justify-center px-4 py-16 md:px-10 md:py-24">
+    <div className="mx-auto flex min-h-screen w-full max-w-[1120px] flex-col justify-center px-4 py-16 md:px-10 md:py-24">
       <p className="text-xs font-bold tracking-[0.14em] text-[#24282C]/60">
         INSTEAD · PRODUCT DESIGNER EXERCISE
       </p>
@@ -77,6 +77,6 @@ export default function InsteadLanding() {
           );
         })}
       </div>
-    </main>
+    </div>
   );
 }

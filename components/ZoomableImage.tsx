@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image, { type ImageProps } from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -14,11 +14,15 @@ export const ZoomableImage = ({ wrapperClassName, alt, ...imageProps }: Zoomable
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const reduceMotion = useReducedMotion();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -27,12 +31,14 @@ export const ZoomableImage = ({ wrapperClassName, alt, ...imageProps }: Zoomable
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      trigger?.focus();
     };
   }, [open]);
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Zoom in on ${alt}`}
@@ -50,6 +56,9 @@ export const ZoomableImage = ({ wrapperClassName, alt, ...imageProps }: Zoomable
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={alt}
                 className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-md p-6 md:p-12"
                 onClick={() => setOpen(false)}
               >
@@ -68,6 +77,7 @@ export const ZoomableImage = ({ wrapperClassName, alt, ...imageProps }: Zoomable
                     className="max-w-[95vw] max-h-[90vh] w-auto h-auto object-contain rounded-lg select-none"
                   />
                   <button
+                    ref={closeRef}
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close"

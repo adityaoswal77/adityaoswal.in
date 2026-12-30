@@ -112,6 +112,8 @@ async function loadLand(): Promise<Feature[]> {
       CACHED = features;
       return features;
     });
+  // Don't keep a failed download, so the next mount can try again.
+  CACHE_PROMISE.catch(() => { CACHE_PROMISE = null; });
   return CACHE_PROMISE;
 }
 
@@ -138,7 +140,7 @@ export default function GlobeLoader({
     loadLand().then((f) => {
       features = f;
       setReady(true);
-    });
+    }).catch(() => {});
 
     let lastRender = 0;
     const tick = (ts: number) => {

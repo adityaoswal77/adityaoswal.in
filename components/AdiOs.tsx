@@ -6,7 +6,8 @@ import { X, ArrowUp } from "lucide-react";
 import { useChat } from "@ai-sdk/react";
 import { TextStreamChatTransport, type UIMessage } from "ai";
 
-const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^\)]+)\)|https?:\/\/\S+/g;
+// Markdown links, or bare URLs without the punctuation that follows them in a sentence
+const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^\)]+)\)|https?:\/\/[^\s()]*[^\s().,;:!?'"]/g;
 
 function renderWithLinks(text: string): React.ReactNode {
   const parts: React.ReactNode[] = [];
@@ -14,11 +15,11 @@ function renderWithLinks(text: string): React.ReactNode {
   let match: RegExpExecArray | null;
   LINK_RE.lastIndex = 0;
   while ((match = LINK_RE.exec(text)) !== null) {
-    if (match.index > last) parts.push(text.slice(last, match.index));
     const label = match[1];
     const url = match[1] ? match[2] : match[0];
-    // Only allow https:// links — blocks javascript: and data: URIs
-    if (!url.startsWith("https://")) { last = match.index + match[0].length; continue; }
+    // Only link https:// URLs — anything else stays as plain text
+    if (!url.startsWith("https://")) continue;
+    if (match.index > last) parts.push(text.slice(last, match.index));
     parts.push(
       <a key={match.index} href={url} target="_blank" rel="noopener noreferrer"
         className="underline underline-offset-2 hover:opacity-70 transition-opacity">
@@ -69,7 +70,7 @@ interface AdiOsProps {
 }
 
 export function AdiOs({ open, onClose }: AdiOsProps) {
-  const { messages, sendMessage, status, error } = useChat({
+  const { messages, setMessages, sendMessage, clearError, status, error } = useChat({
     transport: new TextStreamChatTransport({ api: "/api/chat" }),
   });
   const reduceMotion = useReducedMotion();
@@ -79,12 +80,25 @@ export function AdiOs({ open, onClose }: AdiOsProps) {
   const atLimit = userMessageCount >= MESSAGE_LIMIT;
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    const card = cardRef.current;
+    const opener = document.activeElement as HTMLElement | null;
     const t = setTimeout(() => inputRef.current?.focus(), 260);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      if (card?.contains(document.activeElement)) opener?.focus();
+    };
   }, [open]);
+
+  // The card stays mounted between visits, so a used-up session is cleared once it is closed.
+  useEffect(() => {
+    if (open || !atLimit || isLoading) return;
+    setMessages([]);
+    clearError();
+  }, [open, atLimit, isLoading, setMessages, clearError]);
 
   useEffect(() => {
     if (!open) return;
@@ -151,6 +165,7 @@ export function AdiOs({ open, onClose }: AdiOsProps) {
       {open && (
         <motion.div
           key="adios-card"
+          ref={cardRef}
           role="dialog"
           aria-label="Chat with Adi.Os"
           aria-modal="false"
@@ -179,7 +194,7 @@ export function AdiOs({ open, onClose }: AdiOsProps) {
             </button>
           </div>
 
-          <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div ref={scrollRef} role="log" aria-busy={isLoading} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
             <div className={ASSISTANT_BUBBLE}>{INTRO}</div>
 
             {messages.length === 0 && (

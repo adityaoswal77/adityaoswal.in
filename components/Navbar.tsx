@@ -47,7 +47,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-4 pointer-events-none">
+    <nav aria-label="Main" className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-4 pointer-events-none">
       <div className="flex items-center justify-between w-full h-14 px-3 bg-[var(--card)] backdrop-blur-xl border border-[var(--border)] rounded-2xl pointer-events-auto shadow-2xl transition-colors duration-300">
         {/* Logo Container */}
         <div className="flex items-center text-[var(--foreground)]">

@@ -637,7 +637,7 @@ export function Prototype({ backHref }: { backHref: string }) {
           >
             {sidebar}
           </div>
-          <main className="flex h-full min-w-0 flex-1 flex-col">
+          <div className="flex h-full min-w-0 flex-1 flex-col">
             <div className="flex h-12 shrink-0 items-center gap-2 px-3">
               {!leftOpen && (
                 <>
@@ -661,7 +661,7 @@ export function Prototype({ backHref }: { backHref: string }) {
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">{thread ? threadView : home}</div>
-          </main>
+          </div>
           <div
             inert={!rightOpen}
             className={`h-full shrink-0 overflow-hidden transition-[width] duration-300 ease-out motion-reduce:transition-none ${rightOpen ? "w-[320px]" : "w-0"}`}

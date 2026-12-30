@@ -38,12 +38,12 @@ const CATEGORY_ICONS: Record<BookmarkCategory, React.ReactNode> = {
 };
 
 const CATEGORY_COLORS: Record<BookmarkCategory, string> = {
-  Design: "bg-violet-500/10 text-violet-400 border-violet-500/20 hover:border-violet-500/50",
-  Engineering: "bg-sky-500/10 text-sky-400 border-sky-500/20 hover:border-sky-500/50",
-  Tools: "bg-amber-500/10 text-amber-400 border-amber-500/20 hover:border-amber-500/50",
-  Reading: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:border-emerald-500/50",
-  Inspiration: "bg-pink-500/10 text-pink-400 border-pink-500/20 hover:border-pink-500/50",
-  "AI Tools": "bg-orange-500/10 text-orange-400 border-orange-500/20 hover:border-orange-500/50",
+  Design: "bg-violet-500/10 text-violet-700 dark:text-violet-400 border-violet-500/20 hover:border-violet-500/50",
+  Engineering: "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20 hover:border-sky-500/50",
+  Tools: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20 hover:border-amber-500/50",
+  Reading: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 hover:border-emerald-500/50",
+  Inspiration: "bg-pink-500/10 text-pink-700 dark:text-pink-400 border-pink-500/20 hover:border-pink-500/50",
+  "AI Tools": "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20 hover:border-orange-500/50",
 };
 
 const CATEGORY_ACTIVE: Record<BookmarkCategory, string> = {
@@ -72,6 +72,7 @@ export default function LinksPage() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1 } });
       tl.from(".bm-header-badge", { y: 20, opacity: 0 })
@@ -85,7 +86,7 @@ export default function LinksPage() {
 
   // Animate grid when filters change
   useLayoutEffect(() => {
-    if (!gridRef.current) return;
+    if (!gridRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cards = gridRef.current.querySelectorAll(".bookmark-card");
     gsap.fromTo(
       cards,
@@ -154,6 +155,7 @@ export default function LinksPage() {
               id="bookmarks-search"
               type="text"
               placeholder="Search resources..."
+              aria-label="Search resources"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-9 pr-4 py-2.5 bg-[var(--card)] border border-[var(--border)] rounded-xl text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)] transition-all"
@@ -201,7 +203,7 @@ export default function LinksPage() {
       {activeCategory === "All" && filteredCommunities.length > 0 && (
         <div className="max-w-5xl mx-auto px-6 mb-16">
           <div className="flex items-center gap-3 mb-6">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-lime-700/20 bg-lime-700/10 text-lime-600 text-sm font-semibold">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-lime-700/20 bg-lime-700/10 text-lime-700 dark:text-lime-600 text-sm font-semibold">
               <Users className="w-3.5 h-3.5" />
               Communities
             </div>
@@ -390,7 +392,7 @@ function CommunityCard({ community }: { community: Community }) {
             href={community.inviteUrl || "https://x.com/oswaluxd"}
             target="_blank"
             rel="noreferrer"
-            className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lime-500/10 border border-lime-500/30 text-lime-600 text-xs font-semibold hover:bg-lime-500 hover:text-white hover:border-lime-500 transition-all duration-200"
+            className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lime-500/10 border border-lime-500/30 text-lime-700 dark:text-lime-600 text-xs font-semibold hover:bg-lime-500 hover:text-white hover:border-lime-500 transition-all duration-200"
           >
             {community.inviteUrl ? (
               <>

@@ -6,6 +6,7 @@ import { ArrowUpRight, ArrowDown } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
+import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS } from "@/lib/data";
@@ -28,6 +29,7 @@ const Hero = () => {
   const actionsRef = useRef<HTMLDivElement>(null);
   const { theme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const reduceMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
     setMounted(true);
@@ -68,6 +70,7 @@ const Hero = () => {
             waveAmplitude={0.6}
             colorNum={8}
             pixelSize={2}
+            disableAnimation={reduceMotion}
             enableMouseInteraction={true}
             mouseRadius={0.4}
           />
@@ -127,7 +130,7 @@ const Hero = () => {
         title="Scroll to projects"
         aria-label="Scroll to projects"
         onClick={() => {
-          document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("work")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
         }}
         className="absolute bottom-10 motion-safe:animate-bounce text-[var(--muted)] hover:text-[var(--foreground)] transition-colors z-20 pointer-events-auto"
       >
