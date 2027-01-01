@@ -18,12 +18,12 @@ export function CreatureHero() {
   const imageRef = useRef<HTMLImageElement>(null);
 
   return (
-    <section className="relative isolate min-h-[max(100svh,38rem)] w-full overflow-hidden text-white [--creature:min(112vw,54svh)] [--word:min(17vw,7.5rem)] lg:landscape:[--creature:min(calc(100svh-5.5rem),60vw)] lg:landscape:[--ratio:4.1] dark:lg:landscape:[--ratio:3.05] lg:landscape:[--word:min(calc((50vw-var(--creature)*0.42-2.5rem)/var(--ratio)),15rem)]">
+    <section className="relative isolate min-h-[max(100svh,38rem)] w-full overflow-hidden text-white [--creature:min(80vw,42svh)] [--word:min(17vw,7.5rem)] lg:landscape:[--creature:min(60svh,46vw)] lg:landscape:[--ratio:4.1] dark:lg:landscape:[--ratio:3.05] lg:landscape:[--word:min(calc((50vw-var(--creature)*0.42-2.5rem)/var(--ratio)),15rem)]">
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#6E0A1C_0%,#B30D33_28%,#D6123E_58%,#E63A32_84%,#F2762E_100%)] dark:hidden lg:landscape:bg-[linear-gradient(180deg,#6E0A1C_0%,#B80E34_26%,#D6123E_52%,#EE4A30_74%,#F8AE3C_100%)]" />
       <div className="absolute inset-0 -z-10 hidden bg-[linear-gradient(180deg,#1E1B45_0%,#4A1030_22%,#8E0F18_46%,#4A0708_72%,#000000_100%)] dark:block" />
       <div className="absolute inset-0 -z-10 opacity-30 mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
 
-      <div className="pointer-events-none absolute left-1/2 top-[5.25rem] z-10 h-[var(--creature)] w-[var(--creature)] -translate-x-1/2 [mask-image:linear-gradient(#000_72%,transparent)] lg:landscape:bottom-0 lg:landscape:top-auto lg:landscape:[mask-image:none]">
+      <div className="pointer-events-none absolute left-1/2 top-[max(5.25rem,calc(100svh-11.5rem-var(--word)*2.08-var(--creature)))] z-10 h-[var(--creature)] w-[var(--creature)] -translate-x-1/2 [mask-image:linear-gradient(#000_72%,transparent)] lg:landscape:bottom-0 lg:landscape:top-auto lg:landscape:[mask-image:none]">
         <Image
           ref={imageRef}
           src="/assets/hero/loris.webp"
@@ -31,13 +31,13 @@ export function CreatureHero() {
           width={1536}
           height={1536}
           priority
-          sizes="(min-width: 1024px) 60vw, 112vw"
+          sizes="(min-width: 1024px) 46vw, 80vw"
           className="h-full w-full select-none"
         />
         <ThermalLayer imageRef={imageRef} />
       </div>
 
-      <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end px-6 pb-8 lg:landscape:z-0 lg:landscape:justify-center lg:landscape:px-10 lg:landscape:pb-[7svh]">
+      <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end px-6 pb-8 lg:landscape:z-0 lg:landscape:justify-center lg:landscape:px-10 lg:landscape:pb-[11svh]">
         <h1 className="flex flex-col lg:landscape:flex-row lg:landscape:justify-between">
           <span className={`${ENTER} [--enter:translateY(1.5rem)] lg:landscape:[--enter:translateX(60%)]`}>
             <span className={LEAD}>I&rsquo;m Aditya, a product </span>
