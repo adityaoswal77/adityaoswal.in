@@ -223,13 +223,6 @@ p {
   }
 }
 
-/* Homepage hero words: each sets --enter to where it starts from */
-@keyframes hero-enter {
-  from {
-    transform: var(--enter);
-  }
-}
-
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
