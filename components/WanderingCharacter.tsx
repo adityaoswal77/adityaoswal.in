@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { AdiOs } from "@/components/AdiOs";
 
@@ -120,6 +121,8 @@ function ChatFab({ onClick, open, desktopHidden }: { onClick: () => void; open: 
 }
 
 export function WanderingCharacter() {
+  // The homepage hero has its own animated scene, so nothing pops up over it unprompted there.
+  const quiet = usePathname() === "/";
   const charRef = useRef<HTMLDivElement>(null);
   const posRef = useRef({ x: 160, y: 300 });
   const targetRef = useRef({ x: 160, y: 300 });
@@ -389,7 +392,7 @@ export function WanderingCharacter() {
         </svg>
         <span className="text-[11px] font-mono">{pinned ? "resume" : "pause"}</span>
         <AnimatePresence>
-          {showIntroMessage && !pinned && (
+          {showIntroMessage && !quiet && !pinned && (
             <motion.span
               initial={{ opacity: 0, width: 0 }}
               animate={{ opacity: 1, width: "auto" }}
@@ -417,7 +420,7 @@ export function WanderingCharacter() {
         >
           {/* Speech bubble */}
           <AnimatePresence>
-            {(showIntroMessage || isHovered || showRandomExclamation) && !chatOpen && (
+            {(isHovered || (!quiet && (showIntroMessage || showRandomExclamation))) && !chatOpen && (
               // pb-2 rather than mb-2: a margin gap here is dead space outside every element of
               // the cluster, so moving the cursor from the sprite up to the pause button fires a
               // real DOM mouseleave mid-travel and unmounts the button before the click lands.
